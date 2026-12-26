@@ -1125,3 +1125,25 @@ test('manual and held actions never inherit a blink credit', async (t) => {
     assert.ok(r.film.text.includes('SDK blink'));
   }
 });
+test('the one-switch ticket distinguishes automatic steering and a player blink', async (t) => {
+  const r = await rig(t);
+  r.app.start();
+  r.draw({ scanning: true, phase: 'align', message: 'Waiting for a match', aligned: false });
+  assert.ok(r.film.text.includes('SCANNING'));
+  assert.ok(r.film.text.includes('One switch  ·  Pip steers'));
+  assert.ok(r.film.text.includes('One switch · blinks'));
+  assert.ok(!r.film.text.includes('Live head position'));
+  r.draw({ scanning: true, phase: 'align', aligned: true, message: 'Blink to join', scanLeft: 0.71 });
+  assert.ok(r.film.text.includes('Blink to join'));
+  r.draw({
+    scanning: true,
+    phase: 'fold',
+    blinks: 1,
+    blinkSource: 'blink',
+    actionSource: 'blink',
+    message: 'Blink joined rail',
+  });
+  assert.ok(r.film.text.includes('Blink joined rail'));
+  assert.ok(r.film.text.includes('SDK BLINK'));
+  assert.ok(!r.film.text.includes('Dwell joined rail'));
+});

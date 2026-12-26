@@ -35,6 +35,7 @@ const MESSAGES = new Set([
   'Blink to join',
   'Hold to join',
   'Move to align',
+  'Waiting for a match',
   'Blink off target',
   'Blink to catch star',
   'Hold to catch star',
@@ -321,7 +322,8 @@ function position(ctx, snapshot, state, resumed) {
   }
   label(ctx, 'PRESAGE SMARTSPECTRA', 440, 661, 207, 22);
   disc(ctx, ready ? PLAY : RED, 445, 680, 5);
-  label(ctx, resumed ? 'Tracking resumed' : STATUS.get(state), 458, 686, 193, 17, ready ? PLAY : RED, true);
+  const caption = ready && snapshot.scanning === true ? 'One switch · blinks' : STATUS.get(state);
+  label(ctx, resumed ? 'Tracking resumed' : caption, 458, 686, 193, 17, ready ? PLAY : RED, true);
 }
 
 function blinks(ctx, count, source, flash, ready) {
@@ -393,6 +395,25 @@ function crossing(ctx, phaseName, ready, aligned, star, cue, snapshot, credit) {
     line(ctx, '#ddc393', 4, 945, 695, 1215, 695);
     line(ctx, PLAY, 4, 945, 695, 945 + 270 * holding, 695);
   }
+  if (ready && snapshot.scanning === true && phaseName === 'greet') detail = 'Blink to greet Pip';
+  if (ready && snapshot.scanning === true && phaseName === 'align' && !aligned && !caught) {
+    title = 'SCANNING';
+    detail = 'Blink on green';
+  }
+  const left = snapshot.scanLeft;
+  if (
+    ready &&
+    snapshot.scanning === true &&
+    aligned &&
+    phaseName === 'align' &&
+    cue.startsWith('Blink to') &&
+    Number.isFinite(left) &&
+    left > 0 &&
+    left <= 1
+  ) {
+    line(ctx, '#ddc393', 4, 945, 695, 1215, 695);
+    line(ctx, PLAY, 4, 945, 695, 945 + 270 * left, 695);
+  }
   if (ready && credit) title = credit;
   const highlight = ready && (aligned || caught || phaseName === 'fold' || credit);
   label(ctx, title, 945, 661, 270, 24, highlight ? PLAY : ready ? INK : RED);
@@ -447,6 +468,7 @@ function captionFor(phase, cue, aligned, star, span, station, holding) {
       wait && Number.isFinite(holding) ? Math.max(0, Math.min(1, holding)) : 0,
     ];
   }
+  if (cue === 'Waiting for a match') return ['One switch  ·  Pip steers', 'depth', false];
   if (cue === 'Blink off target') return ['Blink  ·  no match yet', 'blink', false];
   if (cue === 'Move to align' && station === STATIONS[0]) return ['Lean to make one ring', 'depth', false];
   return null;

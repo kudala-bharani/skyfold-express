@@ -545,3 +545,19 @@ body.still .head-lesson [class^='hl-'] {
     animation-timing-function: ease-in-out;
   }
 }
+
+/* Scanning moves the rails while the player remains centered. Keep all
+   tracks on the same clock when the player tries a different setting. */
+.head-lesson.is-scan .hl-face,
+.head-lesson.is-scan .hl-body {
+  transform: translateX(0) !important;
+}
+.head-lesson.is-scan .hl-arrow {
+  visibility: hidden;
+}
+.head-lesson.is-scan .hl-gesture {
+  opacity: 1 !important;
+}
+.head-lesson.is-scan .hl-yes {
+  visibility: hidden;
+}

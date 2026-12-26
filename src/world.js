@@ -103,7 +103,7 @@ function titleDressing() {
 }
 
 export class Railway {
-  constructor(canvas) {
+  constructor(canvas, { compact = false } = {}) {
     this.canvas = canvas;
     const gl = new T.WebGLRenderer({
       canvas,
@@ -115,7 +115,9 @@ export class Railway {
     gl.toneMapping = T.ACESFilmicToneMapping;
     this.cam = new T.PerspectiveCamera(34, 1, 0.065, 160);
     const scene = (this.scene = new T.Scene());
-    this.quality = matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4 ? 1 : 2;
+    // Two small views in the public comparison share the same frame budget.
+    this.quality =
+      compact || matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4 ? 1 : 2;
     gl.shadowMap.enabled = true;
     gl.shadowMap.type = T.PCFSoftShadowMap;
     this.weather = atmosphere(scene, gl, this.quality);

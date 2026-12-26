@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#082e35" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Replay the movement from Skyfold Express in two copies of the 3D game. Find out how one sideways lean matches two different heights. No camera or key."
+    />
+    <meta property="og:title" content="One lean, two railways · Skyfold Express" />
+    <meta property="og:image" content="https://kudala-bharani.github.io/skyfold-express/cover.jpg" />
+    <title>One lean, two railways · Skyfold Express</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle fill='%23092e34' cx='32' cy='32' r='32'/%3E%3Cpath fill='%23ffd572' d='m32 5 6 19 21 8-21 7-6 20-7-20L5 32l20-8Z'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="mail" viewBox="0 0 40 40">
+          <rect x="5" y="10" width="30" height="21" rx="3" />
+          <path d="M6 12l14 11 14-11M6 30l10-10m18 10L24 20" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path d="m12 2 3.3 6.7 7.1 1.1-5.2 5 1.2 7.1-6.4-3.3L5.6 22l1.2-7.2-5.2-5 7.1-1.1Z" />
+        </symbol>
+        <symbol id="rail" viewBox="0 0 24 24">
+          <path d="M2 18h20M5 14l3-9h8l3 9M7 9h10M4 14h16M9 18l-2 4m8-4 2 4" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5" /></symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v7h7M3 11a9 9 0 1 1 1 6" /></symbol>
+        <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5" /></symbol>
+      </defs>
+    </svg>
+    <main>
+      <nav aria-label="Skyfold Express">
+        <a href="../" class="mark"
+          ><span
+            ><svg aria-hidden="true"><use href="#mail" /></svg></span
+          >Skyfold Express</a
+        >
+        <div>
+          <a href="../#pier" class="movie">Original film</a
+          ><a class="full" href="../play/?sideways"
+            >Play the game <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </nav>
+      <header>
+        <div class="eyebrow"><i></i>Bellflower Pier &nbsp; · &nbsp; Interactive replay<i></i></div>
+        <h1>One lean, two railways</h1>
+        <p>
+          The same movement from <a href="../#pier">the film</a> steers both trains. In <b>Sideways only</b>,
+          the track guides you up and down.
+        </p>
+      </header>
+      <noscript
+        >JavaScript is needed for the comparison.
+        <a href="../live.mp4">Watch the original video instead</a>.</noscript
+      >
+      <section class="pair" aria-label="Two copies of the game">
+        <template id="paper">
+          <article>
+            <div class="top">
+              <h2></h2>
+              <span class="status"></span>
+            </div>
+            <div class="scene">
+              <canvas class="landscape" aria-hidden="true"></canvas
+              ><canvas class="ink" aria-hidden="true"></canvas>
+              <div class="fallback" hidden>3D view unavailable. Follow the position map below.</div>
+              <span class="warming">Preparing the railway…</span>
+            </div>
+            <div class="readings">
+              <div class="dial" aria-hidden="true">
+                <svg viewBox="-56 -39 112 78">
+                  <path class="grid" d="M-51 0H51M0-34V34" />
+                  <path class="profile" />
+                  <use class="sight star" href="#star" width="16" height="16" />
+                  <circle class="sight tunnel" r="7" />
+                  <circle class="pin" r="4.6" />
+                </svg>
+              </div>
+              <div class="results">
+                <div class="stamps">
+                  <span class="stamp star-stamp"
+                    ><svg aria-hidden="true"><use href="#star" /></svg><b>Star</b></span
+                  >
+                  <span class="stamp rail-stamp"
+                    ><svg aria-hidden="true"><use href="#rail" /></svg><b>Bridge</b></span
+                  >
+                </div>
+                <div class="meter" aria-hidden="true"><i></i></div>
+                <p class="explain"></p>
+              </div>
+            </div>
+          </article>
+        </template>
+      </section>
+      <section class="ticket" aria-label="Control the comparison">
+        <div id="transport">
+          <div class="actions">
+            <button type="button" id="run" class="solid">
+              <svg aria-hidden="true"><use href="#play" /></svg><b>Replay both</b>
+            </button>
+            <button type="button" id="rewind" aria-label="Go to the start" title="Go to the start">
+              <svg aria-hidden="true"><use href="#again" /></svg>
+            </button>
+            <span id="clock" aria-hidden="true">0:29.0</span>
+            <div class="slider">
+              <input
+                id="scrub"
+                type="range"
+                aria-label="Position in the original film"
+                min="0"
+                max="930"
+                step="1"
+                value="0"
+              />
+            </div>
+            <button id="take" type="button">
+              <svg aria-hidden="true"><use href="#move" /></svg>Take control
+            </button>
+          </div>
+          <div class="chapters">
+            <span>Jump to</span>
+            <button type="button" data-time="29.7">A near miss</button>
+            <button type="button" data-time="32.8">The star</button>
+            <button type="button" data-time="37.1">The join</button>
+            <button type="button" data-time="41.5">The crossing</button>
+          </div>
+        </div>
+        <div id="manual" hidden>
+          <div class="lesson">
+            <div>
+              <h2>Your turn</h2>
+              <p id="instruction">
+                Move left to the star, then right to the ring. Stay on each for 1.15 seconds.
+              </p>
+            </div>
+            <div class="lesson-buttons">
+              <button type="button" id="reset" aria-label="Reset both puzzles" title="Reset both puzzles">
+                <svg aria-hidden="true"><use href="#again" /></svg>
+              </button>
+              <button type="button" id="back">
+                <svg aria-hidden="true"><use href="#play" /></svg>Back to replay
+              </button>
+            </div>
+          </div>
+          <div class="handles">
+            <label for="lr">Left / right</label>
+            <div class="slider wide">
+              <span class="goldmark" aria-hidden="true"
+                ><svg><use href="#star" /></svg
+              ></span>
+              <span class="ringmark" aria-hidden="true"></span>
+              <input
+                type="range"
+                id="lr"
+                min="-100"
+                max="100"
+                step="5"
+                value="0"
+                aria-label="Horizontal movement in both views"
+                aria-describedby="instruction"
+              />
+            </div>
+          </div>
+          <details id="height-control">
+            <summary>Add up and down movement</summary>
+            <p>
+              Try the two-axis game. For its star, go left and down. For its rail, go right and up. The
+              sideways train ignores this second slider.
+            </p>
+            <div class="handles">
+              <label for="ud">Down / up</label>
+              <div class="slider">
+                <input
+                  type="range"
+                  id="ud"
+                  min="-100"
+                  max="100"
+                  step="5"
+                  value="0"
+                  aria-label="Vertical movement in the two-axis view"
+                />
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <p class="narrator" id="caption"></p>
+      <div id="report" class="sr" aria-live="polite" aria-atomic="true"></div>
+      <details id="method">
+        <summary>How this replay works</summary>
+        <p>
+          I sampled the <a href="../#pier">red dot on the game ticket</a> ten times a second from 0:29.0 to
+          0:44.5. Each sample is a pair of whole-pixel offsets. The dot moved 38 pixels from leftmost to
+          rightmost, but just two pixels from bottom to top.
+        </p>
+        <p>
+          Both views run
+          <a href="https://github.com/kudala-bharani/skyfold-express/blob/main/src/journey.js"
+            >the game’s control code</a
+          >
+          with a 1.15-second hold and the same interpolated input. The sideways setting also spaces out
+          targets and follows a curve through their heights. The little maps show each viewpoint and its
+          targets.
+        </p>
+        <p>
+          Only the original film used a live camera. These are reconstructions of one play session. They
+          cannot measure sensor accuracy or predict how another player would do. A player using two axes could
+          choose to move differently. Use <b>Take control</b> to try that yourself. This page runs locally in
+          your browser and saves no inputs.
+        </p>
+        <a href="https://github.com/kudala-bharani/skyfold-express/blob/main/docs/REPLAY.md"
+          >Method, limitations and tests</a
+        >
+      </details>
+      <footer>
+        <span>Skyfold Express &nbsp; · &nbsp; Bharani Kudala</span><a href="../#pier">Watch the live take</a
+        ><a href="../play/?sideways">Play all six stops</a>
+      </footer>
+    </main>
+    <script>
+      /* SCRIPT */
+    </script>
+  </body>
+</html>

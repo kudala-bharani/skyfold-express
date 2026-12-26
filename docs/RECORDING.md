@@ -23,6 +23,14 @@ For another take of the first bridge, save the original, discard the in-tab copy
 
 For a second take at **Bellflower Pier**, try aligning the two gold star halves before you join the rail. Look for **Star aligned** and follow the ticket prompt. The star flies to the cab, leaving the rail puzzle in view. This shows both axes of movement and two different actions in one crossing.
 
+## Show a blink without steering
+
+In **Play with camera**, select **One switch → 4 seconds**. Choose **Record a crossing from the start** and the recording checkbox. Review the consent notice before starting. Stay centered and let Pip steer.
+
+After the greeting, the ticket reads **SCANNING**. A blink between choices can register without selecting anything. Wait for the green prompt, then blink once to catch the star. The next green prompt offers a rail. Blink to join it, let the train cross and choose **Stop camera**. Natural blinks can select too. If a target passes, wait for it to come around again.
+
+The ticket reads **One switch · blinks**. The dot continues to show head position. A shrinking bar shows the remaining opportunity to blink. Check for **Blink joined rail** with **SDK BLINK** or **LID MOVEMENT** as the source. A manual press is labeled separately.
+
 ## Reading the ticket
 
 - The dot shows how your head movement maps to horizontal and vertical controls. The lines cross at the center. The game does not estimate where you're looking.

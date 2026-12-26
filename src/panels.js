@@ -245,7 +245,13 @@ export class Panels {
       return;
     }
     this.announce(
-      l.name + '. ' + (g.sideways ? 'Move left or right to join the rings.' : 'Line up the rings.')
+      l.name +
+        '. ' +
+        (g.scanning
+          ? 'Wait for the check, then select.'
+          : g.sideways
+            ? 'Move left or right to join the rings.'
+            : 'Line up the rings.')
     );
     this.pairs = l.cuts.map(() => pair()).concat(pair(true));
     n['joint-layer'].replaceChildren(...this.pairs);
@@ -260,7 +266,7 @@ export class Panels {
       n = this.nodes;
     tell(n['star-total'], g.collected + ' / ' + stations.length);
     active(n['star-box'], !!g.stars[g.index]);
-    const mayHunt = g.phase === 'align' && !g.wonStar;
+    const mayHunt = !g.scanning && g.phase === 'align' && !g.wonStar;
     const banked = !!g.stars[g.index];
     const retry = g.phase === 'arrived' && !banked;
     n['star-box'].disabled = !(mayHunt || retry);
@@ -383,9 +389,19 @@ export class Panels {
     const n = this.nodes,
       g = this.game,
       live = g.live;
+    if (this.lastScan !== g.scanning) {
+      this.lastScan = g.scanning;
+      this.updateStar();
+    }
     show(n['star-box'], g.bonusKnown);
     const target = g.hunt || g.isStar ? g.leg.bonus : g.target,
-      near = g.found ? g.match : g.hunt ? g.leg.cuts.length : g.targetIndex;
+      near = g.found
+        ? g.match
+        : g.scanning && g.scan
+          ? g.scan.id
+          : g.hunt
+            ? g.leg.cuts.length
+            : g.targetIndex;
     const view = g.view;
     const dx = target.x - view.x,
       dy = g.sideways ? 0 : target.y - view.y;
@@ -396,7 +412,7 @@ export class Panels {
       help = g.assisted;
     const label = live ? 'Lean' : matchMedia('(pointer:coarse)').matches ? 'Swipe' : 'Drag';
     const flat = g.sideways;
-    const free = g.options.dwell && !g.needsMotion;
+    const free = g.usingHold && !g.needsMotion;
     const ref = free ? 'Hold' : live ? 'Blink' : matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click';
     const left = g.awaiting;
     const peek = g.look;
@@ -406,12 +422,23 @@ export class Panels {
       : matchMedia('(pointer:coarse)').matches
         ? 'Drag anywhere on the sky'
         : 'Or hold the arrow keys';
-    const keycap = ready && !live && !free && !peek && !matchMedia('(pointer:coarse)').matches;
+    const keycap = ready && !g.scanning && !live && !free && !peek && !matchMedia('(pointer:coarse)').matches;
     let main, sub, symbol;
     if (peek) {
       main = 'Return to your view';
       sub = 'Each long mark is one train length';
       symbol = 'flip';
+    } else if (g.scanning) {
+      if (ready) {
+        const verb = live ? 'Blink' : matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Press';
+        main = verb + (star ? ' to catch the star' : ' to join the rails');
+        sub = (live ? 'Or press Space' : 'Space or tap the sky') + ' · ' + g.options.scan + ' seconds';
+        symbol = live ? 'shut' : star ? 'star' : 'tick';
+      } else {
+        main = near === g.leg.cuts.length ? 'Next up · Star' : 'Next up · Rail';
+        sub = live ? 'Blink when this turns green' : 'Space or tap when this turns green';
+        symbol = 'clock';
+      }
     } else if (g.hunt && !star) {
       main = label + ' ' + way;
       sub = 'Bring the star halves together';
@@ -459,28 +486,29 @@ export class Panels {
     }
     if (g.latched > 0 && g.lastAction.endsWith('caught star') && !ready && !peek) {
       main = 'Star collected';
-      sub = 'Now line up the rails';
+      sub = g.scanning ? 'The rails are next' : 'Now line up the rails';
       symbol = 'star';
     }
-    show(n.holdFix, live && !free && ready && !peek && g.hover >= 3.5);
+    show(n.hint, !g.scanning);
+    show(n.holdFix, !g.scanning && live && !free && ready && !peek && g.hover >= 3.5);
     const state = [main, sub, symbol, g.found, g.live, help, g.guided, g.look].join('/');
     if (this.state !== state) {
       this.state = state;
       tell(n['prompt-head'], main);
       tell(n['prompt-sub'], sub);
       show(n['key-cap'], keycap);
-      show(n.dwell, free && ready && !peek);
+      show(n.dwell, (g.scanning || free) && ready && !peek);
       switchIcon(med, symbol);
       active(n.prompt, ready && !peek && (!g.hunt || star));
       active(n.hint, g.guided);
       n['joint-layer'].classList.toggle('seeking-star', g.hunt);
       n['joint-layer'].classList.toggle('following', g.guided || g.found || (help && !flat));
       n.hint.disabled = peek || ready;
-      n['star-box'].disabled = peek || g.wonStar;
+      n['star-box'].disabled = peek || g.wonStar || g.scanning;
       tell(n.side.lastElementChild, peek ? 'Front view' : 'Side view');
       n.side.title = n.side.lastElementChild.textContent;
       n.side.setAttribute('aria-label', n.side.title);
-      show(n.compass, help && (!flat || g.guided || g.hunt) && !peek);
+      show(n.compass, !g.scanning && help && (!flat || g.guided || g.hunt) && !peek);
       n['compass-tap'].hidden = live;
       n['compass-tap'].disabled = live || ready;
       n['joint-layer'].hidden = peek;
@@ -492,7 +520,8 @@ export class Panels {
     }
     const deg = -Math.atan2(dy, dx);
     med.style.transform = symbol === 'arrow' ? 'rotate(' + deg + 'rad)' : 'none';
-    if (ready && free) n.dwell.style.transform = 'scaleX(' + clamp(g.hover / DWELL) + ')';
+    if (ready && g.scanning) n.dwell.style.transform = 'scaleX(' + g.scan.left + ')';
+    else if (ready && free) n.dwell.style.transform = 'scaleX(' + clamp(g.hover / DWELL) + ')';
     if (!n.compass.hidden) {
       n['goal-dot'].style.transform =
         'translate(' + target.x * 29 + 'px,' + (flat ? 0 : -target.y * 29) + 'px)';
@@ -517,8 +546,16 @@ export class Panels {
     show(n.foldReview, g.phase === 'arrived' && !this.world.replay);
     if (g.phase === 'home') {
       tell(
+        n.play.lastElementChild,
+        g.scanning ? 'Play one switch' : g.options.horizontal && g.usingHold ? 'Play sideways' : 'Play now'
+      );
+      tell(
         n['sensor-how'],
-        g.options.dwell ? 'Lean and hold · SmartSpectra' : 'Lean and blink · SmartSpectra'
+        g.scanning
+          ? 'Blink to choose · SmartSpectra'
+          : g.options.dwell
+            ? 'Lean and hold · SmartSpectra'
+            : 'Lean and blink · SmartSpectra'
       );
       return;
     }
@@ -563,9 +600,11 @@ export class Panels {
               ? 'Pip blinked back!'
               : 'Hello, traveler!'
             : g.live
-              ? g.options.dwell
-                ? 'Lean and Pip will follow'
-                : 'Lean to look. Blink to wave.'
+              ? g.scanning
+                ? 'Blink when the prompt turns green'
+                : g.options.dwell
+                  ? 'Lean and Pip will follow'
+                  : 'Lean to look. Blink to wave.'
               : matchMedia('(pointer:coarse)').matches
                 ? 'Drag to look around'
                 : 'Move your pointer or use arrows';
@@ -613,11 +652,16 @@ export class Panels {
       const live = g.autoNext;
       if (!g.last)
         tell(n.next.lastElementChild, live ? 'Next stop  ·  ' + Math.ceil(g.dtToNext) : 'Next stop');
-      show(n['lean-tip'], live);
+      show(n['lean-tip'], live || (g.scanning && !g.last));
+      if (g.scanning && !live && !g.last) tell(n['lean-tip'], 'Space or tap the sky for the next stop.');
       if (live)
         tell(
           n['lean-tip'],
-          g.leaveArmed ? 'Lean left to replay or right to go.' : 'Center first to choose with a lean.'
+          g.scanning
+            ? 'The next stop opens automatically.'
+            : g.leaveArmed
+              ? 'Lean left to replay or right to go.'
+              : 'Center first to choose with a lean.'
         );
       for (const [btn, dir] of [
         [n.foldReview, -1],

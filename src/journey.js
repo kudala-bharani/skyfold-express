@@ -15,6 +15,7 @@ import {
   trackHeight,
 } from './geometry.js';
 
+import { Scan } from './scan.js';
 import { ReachLesson, fittedControl } from './reach.js';
 
 export const DWELL = 1.15;
@@ -38,6 +39,7 @@ export class Journey {
       relaxed: false,
       horizontal: false,
       dwell: false,
+      scan: 0,
       reduced: false,
       mirror: false,
       sensitivity: 1,
@@ -92,6 +94,12 @@ export class Journey {
   get perfect() {
     return this.completed === stations.length && this.collected === stations.length;
   }
+  get scanning() {
+    return this.options.scan === 2 || this.options.scan === 4;
+  }
+  get usingHold() {
+    return !this.scanning && this.options.dwell;
+  }
   get sideways() {
     return !!(this.leg?.flat || this.leg?.horizontal);
   }
@@ -138,6 +146,7 @@ export class Journey {
   }
   enter(phase) {
     this.phase = phase;
+    this.scan = null;
     this.liveFraming = Number(phase === 'cross' && this.live);
     // A new shot starts with the camera at its natural framing. Only the
     // current lean affects the view on the ride, never the previous target.
@@ -152,16 +161,16 @@ export class Journey {
   open(index = 0) {
     this.index = index;
     this.leg = makeLeg(index, this.variant);
-    if (this.options.horizontal) setHorizontal(this.leg, true);
+    if (this.options.horizontal && !this.scanning) setHorizontal(this.leg, true);
     // The first displayed spots must agree with the first input sample.
-    driftTargets(this.leg, 0, this.options.relaxed || this.options.reduced);
+    driftTargets(this.leg, 0, this.scanning || this.options.relaxed || this.options.reduced);
     this.match = -1;
     this.hover = 0;
     this.idle = 0;
     this.guided = false;
     this.hunt = false;
     this.intro = index === 0 && !this.variant && !this.stamps[0];
-    this.bonusKnown = !this.intro || !!this.stars[index];
+    this.bonusKnown = this.scanning || !this.intro || !!this.stars[index];
     this.lastAction = '';
     this.actionSource = '';
     this.latched = 0;
@@ -211,7 +220,7 @@ export class Journey {
     this.enter('greet');
   }
   fit() {
-    if (!this.live || this.phase !== 'greet') return;
+    if (this.scanning || !this.live || this.phase !== 'greet') return;
     this.lesson = new ReachLesson(this.options.horizontal);
     this.time = 0;
     this.lastHello = -Infinity;
@@ -248,7 +257,10 @@ export class Journey {
   pan(dt) {
     const p = this.live ? this.control : this.lookAim;
     for (const axis of ['x', 'y']) {
-      const target = this.motion && !(axis === 'y' && this.live && this.options.horizontal) ? p[axis] : 0;
+      const target =
+        this.motion && !this.scanning && !(axis === 'y' && this.live && this.options.horizontal)
+          ? p[axis]
+          : 0;
       this.ride[axis] = damp(this.ride[axis], target, 5.45, dt);
     }
   }
@@ -271,6 +283,7 @@ export class Journey {
     this.enter('home');
   }
   detach() {
+    this.scan = null;
     this.history.clear();
     this.releaseMatch();
     this.disarmNext();
@@ -288,8 +301,8 @@ export class Journey {
   }
   departure(dt, fresh = true) {
     if (!this.autoNext) return;
-    const { x } = this.control;
-    if (this.delay > 0.68 && !this.leaveArmed) {
+    const x = this.scanning ? 0 : this.control.x;
+    if (!this.scanning && this.delay > 0.68 && !this.leaveArmed) {
       this.centerTime = Math.abs(x) < 0.21 ? this.centerTime + dt : 0;
       if (this.centerTime >= 0.18) this.leaveArmed = true;
     }
@@ -321,11 +334,31 @@ export class Journey {
       this.lookAim = point();
     }
   }
+  setScan(seconds) {
+    const next = seconds === 2 || seconds === 4 ? seconds : 0;
+    if (next === this.options.scan) return;
+    if (!next && this.phase === 'align' && !this.live) {
+      // The scanner may have parked on an open target. Restoring a player's
+      // previous hold preference must not spend an automatic selection.
+      this.aim = point();
+      this.view = point();
+      this.needsMotion = true;
+    }
+    this.options.scan = next;
+    this.detach();
+    this.guided = this.hunt = false;
+    if (this.scanning) {
+      this.needsMotion = false;
+      this.lesson = null;
+      this.bonusKnown = true;
+    }
+    this.setSideways(this.options.horizontal);
+  }
   setSideways(enabled) {
     this.options.horizontal = !!enabled;
     if (!this.leg || this.phase !== 'align') return;
     this.detach();
-    setHorizontal(this.leg, enabled);
+    setHorizontal(this.leg, enabled && !this.scanning);
     this.recommended = nearestRail(this.leg, this.view);
     this.aim.y = this.sideways ? trackHeight(this.leg, this.aim.x) : this.view.y;
   }
@@ -343,7 +376,7 @@ export class Journey {
     this.look = false;
   }
   setMode(live) {
-    this.needsMotion = !!(!live && this.live && this.phase === 'align');
+    this.needsMotion = !!(!live && this.live && !this.scanning && this.phase === 'align');
     this.detach();
     this.mode = live ? 'camera' : 'manual';
     // A fold can continue across a mode change. Its input belongs to the
@@ -404,7 +437,7 @@ export class Journey {
     this.status = state;
   }
   move(x, y) {
-    if (!this.playable || this.live || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    if (!this.playable || this.scanning || this.live || !Number.isFinite(x) || !Number.isFinite(y)) return;
     if (x !== 0 || (y !== 0 && !this.sideways)) {
       this.needsMotion = false;
       this.steeredAt = this.clock;
@@ -441,7 +474,7 @@ export class Journey {
     );
   }
   huntStar(enabled) {
-    if (!this.playable || this.wonStar) return;
+    if (!this.playable || this.scanning || this.wonStar) return;
     this.detach();
     this.hunt = enabled;
     if (enabled) this.bonusKnown = true;
@@ -462,7 +495,7 @@ export class Journey {
     this.offTargetUntil = -Infinity;
     if (this.paused) return false;
     if (this.phase === 'greet') return this.salute('Blink');
-    if (!this.playable || this.options.dwell) return false;
+    if (!this.playable || this.usingHold) return false;
     const frame = this.history.at(ms, ageMs);
     if (!frame || frame.index < 0) {
       this.offTargetUntil = ms + 620;
@@ -474,7 +507,7 @@ export class Journey {
     if (!this.playable) return false;
     const leg = this.leg;
     if (id < 0) {
-      if (method === 'Key') {
+      if (method === 'Key' && !this.scanning) {
         this.guided = true;
         this.notify('miss');
       }
@@ -582,15 +615,24 @@ export class Journey {
       this.idle += dt;
       if (!this.found) this.total += dt;
       const c = this.control;
-      if (!!this.leg.horizontal !== this.options.horizontal) this.setSideways(this.options.horizontal);
-      if (this.live) {
+      if (!!this.leg.horizontal !== (this.options.horizontal && !this.scanning))
+        this.setSideways(this.options.horizontal);
+      if (this.scanning) {
+        this.scan ??= new Scan(this.leg, this.view, this.options.scan);
+        this.scan.step(this.leg, dt, this.motion, this.aim);
+        if (!this.motion) this.view = { ...this.aim };
+      } else if (this.live) {
         this.aim.x = c.x;
         this.aim.y = this.sideways ? trackHeight(this.leg, c.x) : c.y;
       }
       for (const axis of ['x', 'y'])
         this.view[axis] = damp(this.view[axis], this.aim[axis], this.live ? 22 : 26, dt);
       if (this.sideways) this.view.y = trackHeight(this.leg, this.view.x);
-      driftTargets(this.leg, this.total, this.options.relaxed || this.options.reduced || this.found);
+      driftTargets(
+        this.leg,
+        this.total,
+        this.scanning || this.options.relaxed || this.options.reduced || this.found
+      );
       this.recommended = nearestRail(this.leg, this.view, this.recommended);
       if (
         this.live &&
@@ -604,7 +646,10 @@ export class Journey {
       }
       const big = this.options.relaxed;
       const best = detect(this.leg, this.view, { wide: big, locked: this.match, hunt: this.hunt });
-      const id = best?.reachable ? best.i : -1;
+      // A path can pass directly through a different target. The only
+      // selectable target is the one whose green window is currently open.
+      const choosing = !this.scanning || (this.scan.open && this.scan.id === best?.i);
+      const id = best?.reachable && choosing ? best.i : -1;
       if (id >= 0 || this.view.x > 0.16 || this.hunt) this.bonusKnown = true;
       if (this.match !== id) {
         // A pending measured blink can belong to the previous on-screen
@@ -618,13 +663,14 @@ export class Journey {
       }
       // A small magnetic zone makes the picture as unambiguous as the input
       // state. The raw control remains free to leave it in either direction.
-      const magnet = this.found ? 1 : ease((1.62 - (best?.ratio ?? 2)) / 0.62) * 0.67;
+      const magnet = this.found ? 1 : this.scanning ? 0 : ease((1.62 - (best?.ratio ?? 2)) / 0.62) * 0.67;
       for (const ax of ['x', 'y']) {
         const wish = mix(this.view[ax], best?.target[ax] ?? this.view[ax], magnet);
-        this.eye[ax] = damp(this.eye[ax], wish, this.live ? 24 : 31, dt);
+        this.eye[ax] =
+          this.scanning && !this.motion ? wish : damp(this.eye[ax], wish, this.live ? 24 : 31, dt);
       }
       let aligned = this.found && !this.needsMotion;
-      if (aligned && measured && this.options.dwell) {
+      if (aligned && measured && this.usingHold) {
         // The smoothed picture can trail a head that has already moved away.
         const now = detect(this.leg, this.aim, { wide: big, locked: id, hunt: this.hunt });
         aligned = now?.reachable && now.i === id;
@@ -633,7 +679,7 @@ export class Journey {
       // Record the actually displayed ring each frame. Animation can cross
       // the latch boundary in between two consecutive camera readings.
       if (this.live) this.history.push(ms, id, this.found ? best.target : this.eye);
-      if (this.options.dwell && fresh && this.hover >= DWELL) this.act('Dwell');
+      if (this.usingHold && fresh && this.hover >= DWELL) this.act('Dwell');
       return;
     }
     const { fold, cross } = this.times;

@@ -48,6 +48,15 @@ const visible = (node, show) => (node.style.visibility = show ? 'visible' : 'hid
 export function coachPlan(game, pair, pressed, width, height) {
   if (!pair || game.look || !game.playable || game.needsMotion) return null;
   let [a, b] = pair;
+  if (game.scanning) {
+    if (!game.found || !game.scan) return null;
+    return {
+      hold: game.scan.left,
+      mx: (a[0] + b[0]) / 2,
+      my: (a[1] + b[1]) / 2,
+      scale: clamp(Math.min(width, height) / 850, 0.62, 1.25),
+    };
+  }
   const goal = game.hunt ? game.leg.bonus : game.target;
   // Near and far alternate along a folded route. Choose the handle whose
   // on-screen direction agrees with the sky swipe or the player's lean.

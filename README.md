@@ -4,11 +4,26 @@
 
 **Lean until the rails line up. Hold still or blink to bring the islands together.**
 
-[Watch the 47-second live demo](https://kudala-bharani.github.io/skyfold-express/) · [Play in your browser](https://kudala-bharani.github.io/skyfold-express/play/) · [Download the desktop game](https://github.com/kudala-bharani/skyfold-express/archive/refs/heads/main.zip)
+[Watch the 47-second live demo](https://kudala-bharani.github.io/skyfold-express/) · [Replay the controls side by side](https://kudala-bharani.github.io/skyfold-express/replay/) · [Play in your browser](https://kudala-bharani.github.io/skyfold-express/play/) · [Download the desktop game](https://github.com/kudala-bharani/skyfold-express/archive/refs/heads/main.zip)
 
-The demo uses **Hold to join** with an iPhone as the webcam. Follow the red dot and the progress bar on the ticket. At 0:16 a steady hold releases the first bridge. The blink counter updates independently. I added the game's music and effects after capture.
+The film shows head steering and **Hold to join** with an iPhone as the webcam. Follow the red dot and the progress bar on the ticket. At 0:16 a steady hold releases the first bridge. The blink counter updates independently. I added the game's music and effects after capture.
 
-The browser version uses touch, a mouse or a keyboard. For head controls, run the [desktop version](#play-with-smartspectra) locally with your own key.
+**Try it without a camera or key.** [One switch](https://kudala-bharani.github.io/skyfold-express/play/?switch) lets you play the whole route with Space. [Sideways only](https://kudala-bharani.github.io/skyfold-express/play/?sideways) lets you play with left and right. For live SmartSpectra input, see the [desktop setup](#play-with-smartspectra).
+
+## One lean, two railways
+
+At Bellflower Pier the star sits low and the bridge sits high. The red dot on the ticket moves almost straight across. How can it reach both?
+
+[Play the same movement through two copies of the game](https://kudala-bharani.github.io/skyfold-express/replay/). The comparison uses 156 rounded positions read from the public film, starting at 0:29. One copy requires the player to supply height. The other follows a curve through the targets. Try **Take control** to see what changes when you add height yourself.
+
+| Same recorded movement | Star | Rail |
+| --- | --- | --- |
+| Two axes | Missed | Missed |
+| Sideways only | 0:32.8 | 0:37.0 |
+
+These are simulated outcomes from one player’s **visible game cursor**. Both decisions in the sideways replay are within 0.1 seconds of their corresponding action labels in the live film. [Reproduction instructions, tests and limits](docs/REPLAY.md).
+
+## How to play
 
 The first bridge is missing 3.7 train lengths of track. Move a little to the left and the gap vanishes. Blink when the brass ring closes. As the view swings around, you can see how far apart the islands really are. Then the islands fold together and the train crosses.
 
@@ -34,6 +49,14 @@ Download the project, extract it and open [dist/index.html](dist/index.html) in 
 3. **Follow the mail.** Catch a letter, carry a jar of sunshine and light the lighthouse. Later stops add height, moving islands and up to three gaps. Join them in any order. There’s no penalty for taking your time.
 
 Choose **How to play** to try the miniature paper railway. During play, **Hint** shows two dots. Move the white one into the gold ring. In manual mode you can tap the ring directly. **Side view** reveals the hidden distance.
+
+### Play with one switch
+
+Open [One switch](https://kudala-bharani.github.io/skyfold-express/play/?switch) or choose **Settings → One switch → 2 seconds** or **4 seconds**. Then choose **Play one switch**. Pip moves the viewpoint. Press Space or tap the sky when the prompt turns green. The star comes first, followed by each unjoined rail. Let a choice pass to skip it. Press Space at an arrival to move on. A missed window comes around again while the puzzle is open.
+
+With **Play with camera**, a detected blink can make the same choice. Stay centered. The game still needs reliable tracking, but you do not need to lean. Natural blinks can select a highlighted target. If you prefer to control each choice by holding still, turn One switch off and enable **Hold to join**. **Reduce motion** steps between targets without a moving sweep.
+
+For a quiet start append `?quiet` to the game URL, or `&quiet` after a preset. M still toggles sound. No URL starts a camera, enters a key or agrees to recording.
 
 ### Find the other angle
 
@@ -72,9 +95,9 @@ npm start
 
 Open the printed loopback URL. Choose **Play with camera**. The animated control guide is an illustration. Read the notice and start only if you’re 18 or older and agree to capture. Sit comfortably, alone in frame. Once centered, Pip follows your movement and waves back at a blink. The first puzzle starts automatically. Blink freely while searching. The train only moves after the last aligned rail has been joined.
 
-To reproduce the demo, choose **Check camera** first. This only checks device availability. Then choose **Hold to join instead of blinking**. Lean right for the star at Bramble Mill and left for the bridge. When the ring turns green, hold still for 1.15 seconds.
+To reproduce the demo, choose **Check camera** first. This only checks device availability. Leave **One switch** off and choose **Hold to join instead of blinking** and **Sideways only for limited movement**. Lean right for the star at Bramble Mill and left for the bridge. When the ring turns green, hold still for 1.15 seconds.
 
-At a station the next train leaves automatically after seven seconds of good tracking. Center yourself briefly, then lean left to inspect the solution or right to leave early. In a camera replay, move sideways to turn the view and hold right at the end for two seconds to return. **Stop camera** returns control to your hands. Press Control+C in Terminal to quit the server.
+At a station the next train leaves automatically after seven seconds of good tracking. Outside One switch, center yourself briefly, then lean left to inspect the solution or right to leave early. In a camera replay, move sideways to turn the view and hold right at the end for two seconds to return. **Stop camera** returns control to your hands. Press Control+C in Terminal to quit the server.
 
 ### Make the trip comfortable
 
@@ -95,6 +118,7 @@ The desktop SDK supplies the position of the eye corners and blink events. The g
 | --- | --- |
 | [Sensor adapter](server/sensor.cjs) | Requested metrics, protobuf decoding, calibration, blink sources and teardown |
 | [Local server](server.cjs) and [browser client](src/live.js) | Consent, single-session ownership, recovery and shutoff |
+| [Switch timing](src/scan.js) and [replay](replay/comparison.js) | Automatic steering and two outcomes from the same displayed movement |
 | [Journey](src/journey.js) and [reach setup](src/reach.js) | Timing, held alignment, blink history, movement range and automatic transitions |
 | [Geometry](src/geometry.js), [camera](src/lens.js) and [replay](src/illusion.js) | Multiple gaps, projection and the interactive explanation |
 | [Railway](src/world.js), [engine](src/locomotive.js) and [whales](src/whale.js) | Three.js scene, animated mechanical parts, characters and finale |
@@ -112,7 +136,7 @@ npm run test:journey
 npm test
 ```
 
-The [two complete signal tests](tests/journey-wire.test.cjs) encode synthetic 478-point samples with Presage’s actual protobuf encoder and pass them through the decoder, adapter and game. One journey alternates the SDK’s blink flag and lid geometry. The other uses a fitted sideways range and dwell. Both must reject off-target input, recover after losing the face, collect every star and complete ten joins. [Timing tests](tests/gesture-timing.test.cjs) compare delayed blinks and held matches across seven display rates with simulated sensor jitter. Other tests cover the 3D projection, animation, tutorial, local event stream, recorder, photo studio and cleanup. The loopback tests need an available local port.
+The [three complete signal tests](tests/journey-wire.test.cjs) encode synthetic 478-point samples with Presage’s actual protobuf encoder and pass them through the decoder, adapter and game. One journey alternates the SDK’s blink flag and lid geometry. Another uses a fitted sideways range and dwell. The third uses One switch with blink events and a stationary simulated head. All three must reject off-target input, recover after losing the face, collect every star and complete ten joins. [Timing tests](tests/gesture-timing.test.cjs) compare delayed blinks and held matches across seven display rates with simulated sensor jitter. Other tests cover the 3D projection, animation, tutorial, local event stream, recorder, photo studio and cleanup. The loopback tests need an available local port.
 
 Synthetic tests can verify control logic. They cannot verify a particular camera, account or room. For a live check, see [the sensor checklist](docs/SENSING.md#verification) and [the recorder guide](docs/RECORDING.md). To work on the game, run `npm run dev` for automatic rebuilds, `npm start` in another terminal, then refresh after changes.
 
@@ -121,6 +145,8 @@ Synthetic tests can verify control logic. They cannot verify a particular camera
 Manual play is offline. Live play starts only after explicit consent. The game relays normalized movement, blink events and status on the same computer. It never writes raw camera footage, landmarks or the key to a file. Tracking pauses on poor data. Hiding the tab, reaching the last delivery or stopping the session shuts capture down. There are also time limits. Pause menus leave the camera running and show a stop control.
 
 Presage authenticates and meters usage online. Optional SDK telemetry and accumulated output are disabled. The game requests no AI insights. The optional recorder retains a gameplay clip with a motion dot, blink activity, action labels and optional game sound in tab memory until discarded or reloaded. In-memory chapter markers allow the player to review key moments. It excludes webcam imagery, microphone and desktop. Manage saved and shared copies separately. Read [the full data notes](docs/SENSING.md#consent-and-data-handling) and [Presage’s privacy policy](https://api.physiology.presagetech.com/privacypolicy).
+
+The separate [interactive replay](docs/REPLAY.md) uses only rounded in-game dot positions digitized from the public demo. No visitor recordings are collected. The public video, captions and visible cursor samples stay published until removed. Downloads and copies may persist.
 
 ## Credits
 

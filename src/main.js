@@ -12,6 +12,15 @@ import { LiveSession } from './live.js';
 
 const $ = (id) => document.getElementById(id);
 const game = new Journey(event);
+// Presets only affect play preferences. The player still chooses how to
+// start. These flags never open a camera or bypass the consent screen.
+const preferences = new URLSearchParams(location.search);
+if (preferences.has('sideways')) {
+  game.setSideways(true);
+  game.options.dwell = true;
+} else if (preferences.has('switch')) {
+  game.setScan(preferences.get('switch') === '4' ? 4 : 2);
+}
 game.options.reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.body.classList.toggle('still', game.options.reduced);
 const music = new Music();
@@ -28,6 +37,11 @@ try {
   throw error;
 }
 ui = new Panels(game, world);
+// A silent first launch for shared rooms. M still toggles it in either direction.
+if (preferences.has('quiet')) {
+  music.toggle();
+  ui.music(music.enabled);
+}
 const keys = new Set();
 let drag = null,
   following = null,
@@ -209,7 +223,9 @@ function snapshot() {
   return {
     sights,
     gauge: ui.gauge,
-    holding: game.playable && game.options.dwell && game.found ? Math.min(1, game.hover / DWELL) : 0,
+    scanning: game.scanning,
+    scanLeft: game.scanning && game.found ? game.scan?.left : null,
+    holding: game.playable && game.usingHold && game.found ? Math.min(1, game.hover / DWELL) : 0,
     span:
       game.phase === 'fold' && game.folding?.p > 0.29 && game.folding.p < 0.785 && game.motion
         ? game.folding.gap / ENGINE_LENGTH
@@ -244,12 +260,14 @@ function snapshot() {
           : game.playable && !game.found && performance.now() < game.offTargetUntil
             ? 'Blink off target'
             : !game.found || !game.playable
-              ? 'Move to align'
+              ? game.scanning
+                ? 'Waiting for a match'
+                : 'Move to align'
               : game.isStar
-                ? game.options.dwell
+                ? game.usingHold
                   ? 'Hold to catch star'
                   : 'Blink to catch star'
-                : game.options.dwell
+                : game.usingHold
                   ? 'Hold to join'
                   : 'Blink to join',
   };
@@ -381,6 +399,7 @@ function release() {
   drag = null;
 }
 function hint() {
+  if (game.scanning) return;
   if (game.hunt) game.huntStar(false);
   game.guided = !game.guided;
   ui.updateStar();
@@ -420,7 +439,7 @@ sight.onclick = (e) => {
   game.move(goal.x - game.aim.x, goal.y - game.aim.y);
 };
 $('holdFix').onclick = () => {
-  if (!game.live || !game.playable || !game.found) return;
+  if (game.scanning || !game.live || !game.playable || !game.found) return;
   game.options.dwell = true;
   game.detach();
   ui.state = '';
@@ -434,7 +453,7 @@ $('star-box').onclick = () => {
     });
     return;
   }
-  if (!game.playable || game.wonStar || busy) return;
+  if (game.scanning || !game.playable || game.wonStar || busy) return;
   game.huntStar(!game.hunt);
   ui.state = '';
   ui.updateStar();
@@ -597,7 +616,15 @@ canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
     return;
   }
-  if (!game.playable || game.live || busy || e.button !== 0 || !e.isPrimary) return;
+  if (busy || e.button !== 0 || !e.isPrimary) return;
+  // A single contact anywhere on the sky can operate the whole route.
+  // Act on press so a release over the next choice cannot select it.
+  if (game.scanning) {
+    if (game.playable) game.act();
+    else if (game.phase === 'arrived' && !game.last && !game.paused) next();
+    return;
+  }
+  if (!game.playable || game.live) return;
   const grip = catchHalf(
     game,
     world.joints(),

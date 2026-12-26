@@ -14,6 +14,14 @@ For setup and supported computers, see [Playing on a desktop](DESKTOP.md). Manua
 
 The sensor has no physical ruler. It scales movement by the distance between your eyes in the image. Position, lighting, glasses, camera angle and frame rate can all affect tracking.
 
+## Choose a target without steering
+
+Choose **One switch** on the camera setup screen or in Settings. Pick a two- or four-second window. Pip handles the motion. The game visits the star and each open rail in turn. Blink on a green prompt to select. A spontaneous blink can also choose a target. Press Space or tap the sky to use a manual switch. During live play the next station opens automatically.
+
+The [scanner](../src/scan.js) moves the virtual viewpoint to an actual puzzle target. During travel, it cannot spend a blink even when it passes over a different target. A selectable frame must be inside the advertised window **and** reach the intended ring through the ordinary geometry check. Blink events still go through the displayed-frame history, including the no-match frames. A late event from an eligible frame can select that frame’s target. Pausing, losing tracking or changing timing clears the window and its history.
+
+The game continues to check live pose freshness in this mode. The movement dot still shows the control input, while the scan drives the puzzle. Saved dwell and sideways preferences are inactive. A match without a selection expires. **Reduce motion** replaces the sweep with discrete changes. A player who finds blink timing unreliable can turn One switch off and use **Hold to join**.
+
 ## Fit the reach of each direction
 
 From **Play with camera** on the title screen, choose **Fit my reach with Pip** to add a brief setup before the greeting. Move gently in the direction shown for just under three seconds. Stop at a comfortable position. Choose **Skip setup** at any point.
@@ -65,12 +73,14 @@ These thresholds are input design choices. The age estimate uses sample timestam
 - **Stop camera** ends capture. Hiding the tab, ending the connection, returning to the title or arriving at the final stop also initiates shutdown. A pause or clip review can still use credits until you stop.
 - [Gameplay recording](RECORDING.md) is a separate opt-in. A clip can show the movement dot, blink activity, status and actions with optional game sound. It excludes your face, microphone, key and desktop. The review controls retain only the first time of each labeled milestone in addition to the clip. Discard or reload to remove the in-memory clip and these bookmarks. Postcards and travel passes show the game artwork and progress. Delete downloaded copies on your device and manage any uploads separately. To manage provider-side records, use the contact details in Presage’s privacy policy, including support@presagetech.com. The game cannot erase records held by Presage.
 
+The separate [Bellflower replay](REPLAY.md) runs from whole-pixel game cursor positions visible in the public film. These positions and the published demo remain public until the publisher removes them. Other copies may persist. The comparison uses no camera and stores no visitor input.
+
 ## Verification
 
 Run `node --test tests/sensor.test.cjs` from the project directory. With dependencies installed, the [extended regression test](../tests/sensor.test.cjs) uses the actual Presage protobuf library to encode and decode 14,400 synthetic 478-point frames. It varies timing, adds landmark noise and repeats 4,800 packets. Each of the 150 programmed blinks must fire exactly once on the expected frame, alternating between the binary signal and lid geometry. These checks never open a camera. They cannot verify physical tracking, device permissions, account access or available credits.
 
 [Timing checks](../tests/gesture-timing.test.cjs) also exercise a simulated 25 Hz sensor with jitter and dropped readings at 12, 15, 24, 30, 60, 120 and 240 display frames per second. A stall or a very low frame rate can still cause missed blinks. Try a smaller game window or **Hold to join**.
 
-For two full simulated journeys through the SDK’s message format, run `npm run test:journey`. See the [wire-format tests](../tests/journey-wire.test.cjs).
+For three full simulated journeys through the SDK’s message format, run `npm run test:journey`. See the [wire-format tests](../tests/journey-wire.test.cjs).
 
 For a live check, confirm horizontal and vertical movement separately. Try one ordinary blink with aligned rails, then another away from alignment. Watch for a single response per blink. Move out of frame, verify that tracking pauses, and return to a comfortable position for recalibration. Stop and verify that the camera indicator turns off. See [Presage’s measurement guide](https://presagetech.com/docs/smartspectra-sdk/measurement-quality) for framing and lighting advice.

@@ -51,7 +51,50 @@ function savePrint(canvas, name) {
   }, 'image/png');
 }
 
+// This choice is mutually exclusive with holding and steering. Keep the old
+// preferences intact so a player can leave one-switch play at any stop.
+function scanChoice() {
+  return (
+    '<div class="switch-choice"><label class="sensitivity" for="switch-speed">' +
+    '<b>One switch</b><select id="switch-speed" aria-describedby="switch-help">' +
+    '<option value="0">Off</option><option value="2">2 seconds</option>' +
+    '<option value="4">4 seconds</option></select></label>' +
+    '<p id="switch-help">Pip steers. On green, press Space, tap the sky or blink with a camera. ' +
+    'An ordinary blink can make a selection.</p></div>'
+  );
+}
+function connectScan(game, settings) {
+  const speed = $('switch-speed');
+  speed.value = String(game.options.scan);
+  const apply = () => {
+    const enabled = Number(speed.value) !== 0;
+    const ids = settings
+      ? ['cfg-dwell', 'cfg-horizontal', 'cfg-relaxed', 'cfg-mirror', 'reach']
+      : ['wait-mode', 'side-mode', 'fit-mode'];
+    for (const name of ids) {
+      const input = $(name);
+      if (!input) continue;
+      input.disabled = enabled;
+      input.closest('label').hidden = enabled;
+    }
+    if ($('fit-note')) $('fit-note').hidden = enabled || !$('fit-mode')?.checked;
+    if (settings) game.setScan(Number(speed.value));
+  };
+  speed.addEventListener('change', apply);
+  apply();
+}
 function instructions(game) {
+  if (game.scanning)
+    return (
+      '<p class="tutorial-purpose">Pip steers. You choose when to join.</p>' +
+      '<div id="workshop">' +
+      workshopHTML +
+      '</div><div class="how-body">' +
+      '<p><b>Wait for the prompt to turn green.</b> Press Space or tap the sky. With SmartSpectra, you can also blink. Each choice lasts ' +
+      game.options.scan +
+      ' seconds and comes around again. Catch the optional star before the last rail.</p>' +
+      '<p class="aside">This miniature shows the original drag puzzle. The full game scans for you. Change the timing or turn One switch off in Settings.</p></div>'
+    );
   const move = game.live
     ? 'Lean gently to make one ring.'
     : 'Drag the sky or use the arrow keys to make one ring.';
@@ -199,7 +242,7 @@ export class Desk {
     this.cleanWorkshop = mountWorkshop($('workshop'), {
       reduced: this.game.options.reduced,
       live: this.game.live,
-      dwell: this.game.options.dwell,
+      dwell: this.game.usingHold,
     });
     $('go-play').onclick = () => {
       this.close();
@@ -270,6 +313,7 @@ export class Desk {
       'Your carriage',
       'Settings',
       '<div class="settings">' +
+        scanChoice() +
         edit(
           'dwell',
           'Hold to join',
@@ -310,6 +354,7 @@ export class Desk {
         this.game.detach();
         this.settings();
       };
+    connectScan(this.game, true);
     $('reach').value = String(opt.sensitivity);
     $('reach').onchange = () => {
       opt.sensitivity = Number($('reach').value);
@@ -355,6 +400,12 @@ export class Desk {
     const home = this.game.phase === 'home' || this.game.phase === 'greet';
     const connected = localApp();
     const start = () => {
+      if ($('play-switch'))
+        $('play-switch').onclick = () => {
+          this.game.setScan(this.game.options.scan || 2);
+          this.close();
+          if (home) this.play();
+        };
       const manual = $('choose-manual');
       if (manual)
         manual.onclick = () => {
@@ -371,9 +422,10 @@ export class Desk {
           '<div class="reading">' +
           '<div class="box-note">' +
           text +
-          '</div><p>Choose <b>Hold to join</b> in Settings to skip timed blinks. You can also play all six stops by hand without a camera or account.</p></div>' +
+          '</div><p>Try <b>One switch</b> without a camera. Pip steers. Press Space or tap the sky when the prompt turns green. Change the timing in Settings.</p></div>' +
           '<div class="buttons row">' +
           action('choose-manual', home ? 'Play now' : 'Resume', 'play') +
+          (this.game.scanning ? '' : option('play-switch', 'Try one switch', 'key')) +
           '</div>',
         'sensor-guide'
       );
@@ -417,6 +469,7 @@ export class Desk {
         <p>SmartSpectra uses ${server.cameraSelected ? 'the camera you chose in Terminal' : 'your default camera'} to read eye landmarks and blinks locally. The game keeps recent signals in memory. It saves no camera footage or keys.</p>
         <p>Presage checks your key online and counts usage against your credits. Optional telemetry is off. ${link('https://api.physiology.presagetech.com/privacypolicy', 'Presage privacy')}</p>
         ${hasKey ? '<p><b>Using your local server key.</b></p>' : '<label class="field" for="access"><span>Presage API key &nbsp; ' + link('https://physiology.presagetech.com/', 'Get a key') + '</span><input id="access" type="password" maxlength="2048" spellcheck="false" autocomplete="off" placeholder="Used for this session only"></label>'}
+        ${scanChoice()}
         <label for="wait-mode" class="choice"><input type="checkbox" id="wait-mode" ${this.game.options.dwell ? 'checked' : ''}>Hold to join instead of blinking</label>
         <label for="side-mode" class="choice"><input type="checkbox" id="side-mode" ${this.game.options.horizontal ? 'checked' : ''}>Sideways only for limited movement</label>
         ${home ? '<label for="fit-mode" class="choice"><input type="checkbox" id="fit-mode" autocomplete="off">Fit my reach with Pip</label><p id="fit-note" class="aside" hidden>Move only as far as feels comfortable. Pip learns each direction separately. If height is difficult to detect, the game switches to Sideways only. Skip anytime.</p>' : ''}
@@ -442,6 +495,7 @@ export class Desk {
       </div><div class="row buttons">${action('enable-camera', 'Start camera', 'camera')}${option('choose-manual', 'Play manually', 'key')}</div>`,
       'sensor-sheet'
     );
+    connectScan(this.game, false);
     connectGuide(this.sheet, this.game);
     start();
     this.unmountCameraCheck = mountCameraCheck($('check-camera'), $('device-status'));
@@ -483,13 +537,14 @@ export class Desk {
         note.textContent = 'Check your Presage key for spaces.';
         return;
       }
+      this.game.setScan(Number($('switch-speed').value));
       this.game.options.dwell = $('wait-mode').checked;
       if (this.game.options.horizontal !== $('side-mode').checked)
         this.game.setSideways($('side-mode').checked);
       const choice = requested()
         ? { sound: !!$('early-sound')?.checked, retake: !!$('early-first')?.checked }
         : null;
-      const fit = !!$('fit-mode')?.checked;
+      const fit = !this.game.scanning && !!$('fit-mode')?.checked;
       this.close();
       this.startCamera(key, choice, fit);
     };

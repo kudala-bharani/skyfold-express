@@ -43,7 +43,7 @@ function facePacket(timestamp, x, y, kind) {
   }).finish();
 }
 
-async function run(t, sideways) {
+async function run(t, sideways, scanning = false) {
   const { Journey } = await import('../src/journey.js');
   const { stations } = await import('../src/geometry.js');
   let ms = 0,
@@ -103,6 +103,7 @@ async function run(t, sideways) {
   t.after(() => sensor.stop());
   game.options.dwell = sideways;
   game.setSideways(sideways);
+  if (scanning) game.setScan(2);
   game.setMode(true);
   game.meet();
   if (sideways) game.fit();
@@ -149,15 +150,20 @@ async function run(t, sideways) {
     assert.equal(game.index, stop);
     const leg = game.leg;
     // Reverse every second set of cuts to exercise multiple solve orders.
-    const cuts = stop % 2 ? leg.cuts.slice().reverse() : leg.cuts;
+    const cuts = !scanning && stop % 2 ? leg.cuts.slice().reverse() : leg.cuts;
     for (const target of [leg.bonus, ...cuts]) {
       const before = actions.length;
       const aim = (kind = '') => {
+        if (scanning) return update(0, 0, kind);
         const factor = sideways ? (target.x < 0 ? game.profile.left : game.profile.right) : 1;
         const noise = Math.sin(ms * 0.019) * 0.008;
         update(target.x / factor + noise, sideways ? 0 : target.y - noise, kind);
       };
-      until(() => game.found && game.hover > 0.38, 45, aim);
+      until(() => game.found && game.hover > 0.38, scanning ? 95 : 45, aim);
+      if (scanning) {
+        assert.equal(game.isStar ? leg.bonus : leg.cuts[game.match], target);
+        assert.ok(Math.hypot(game.control.x, game.control.y) < 0.001, 'no steering during scanning');
+      }
       if (stop === 0 && target === leg.bonus) {
         channel.emit('validationStatus', validation.kNoFaceFound, timestamp());
         assert.ok(game.unavailable && !game.found);
@@ -168,7 +174,7 @@ async function run(t, sideways) {
         channel.emit('validationStatus', validation.kOk, timestamp());
         neutral(30);
         assert.ok(!game.found);
-        until(() => game.found && game.hover > 0.38, 45, aim);
+        until(() => game.found && game.hover > 0.38, scanning ? 95 : 45, aim);
       }
       if (sideways) {
         aim('blink');
@@ -201,3 +207,4 @@ async function run(t, sideways) {
 
 test('SmartSpectra wire → both blink signals → six stations', (t) => run(t, false));
 test('SmartSpectra wire → asymmetric reach setup → sideways dwell → six stations', (t) => run(t, true));
+test('SmartSpectra wire → one switch → six stops with blinks at neutral', (t) => run(t, false, true));

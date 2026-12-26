@@ -6,6 +6,7 @@
   "description": "Move your head to join impossible rails. Blink to send the next train.",
   "scripts": {
     "build": "node tools/build.cjs",
+    "build:replay": "node tools/replay-build.cjs",
     "start": "node server.cjs",
     "choose-camera": "node server.cjs --choose-camera",
     "dev": "node tools/build.cjs --watch",
