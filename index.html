@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092e34">
+<meta name="description" content="Watch an iPhone and Presage SmartSpectra turn two small head movements into a railway across the clouds. Play Skyfold Express with no account.">
+<meta property="og:title" content="Skyfold Express · A railway that folds when you hold still">
+<meta property="og:description" content="A 47-second recording of two hands-free crossings. Watch the signal, then try the perspective puzzle yourself.">
+<meta property="og:image" content="https://kudala-bharani.github.io/skyfold-express/cover.jpg">
+<meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle fill='%23092e34' cx='32' cy='32' r='32'/%3E%3Cpath fill='%23ffd572' d='m32 5 6 19 21 8-21 7-6 20-7-20L5 32l20-8Z'/%3E%3C/svg%3E">
+<title>Skyfold Express · Live head controls</title>
+<style>
+@font-face{font-family:Fraunces;src:url('fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Nunito;src:url('nunito.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Barlow;src:url('barlow-condensed.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd278;--ink:#0d373b;--cream:#fff1d2}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#16545a,transparent 76%),#082b31;color:var(--cream);font:600 1rem/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+main{width:min(1100px,94%,max(820px,calc((100svh - 270px)*1.778)));margin:auto;padding:clamp(15px,3vh,32px) 0 30px}
+header,.mast,.nav,.seal,.go,.byline,.steps,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+header{margin-bottom:clamp(14px,2.5vh,28px)}
+.mast,.nav{gap:clamp(10px,2vw,21px)}
+h1{font:850 clamp(1.55rem,3.3vw,2.4rem)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.04em}
+.byline{gap:8px;color:var(--gold);font:700 .96rem/1.2 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem}
+.seal{justify-content:center;flex:none;width:3.55rem;aspect-ratio:1;background:#a34330;border:2px solid var(--gold);border-radius:50%;box-shadow:inset 0 0 0 4px #a34330,inset 0 0 0 5px #ffd278}
+.seal svg{width:67%}
+a{color:inherit;text-decoration-color:#efc580a3;text-underline-offset:4px}
+a:hover{color:white;text-decoration-color:currentColor}
+.nav{font-weight:800;font-size:.98rem}
+.go{gap:8px;text-decoration:none;color:var(--ink);background:linear-gradient(155deg,#ffe9a9,var(--gold));border-radius:999px;padding:.62em 1.13em;box-shadow:0 3px #a46434;font-weight:900}
+.go:hover{color:var(--ink);background:#ffe7a5}
+:focus-visible{outline:3px solid #ec7a53;outline-offset:4px}
+.frame{margin:0;padding:5px;border-radius:15px;border:1px solid #c9974e;background:#092c31;box-shadow:0 12px 28px #001c203b}
+video{width:100%;display:block;aspect-ratio:16/9;background:#092c31;border-radius:10px;object-fit:contain}
+.ticket{background:#FFF0CE;color:var(--ink);margin-top:13px;position:relative;border:1px solid var(--gold);box-shadow:inset 0 0 0 4px #fff0ce,inset 0 0 0 5px #cda368;border-radius:9px}
+.steps{margin:0;padding:13px 14px;list-style:none}
+.steps li{flex:1;min-width:0}
+.steps li+li{border-left:1.5px dashed #b28e5b}
+.steps button{display:flex;align-items:center;justify-content:center;gap:.68rem;width:100%;border:0;background:none;cursor:pointer;color:inherit;line-height:1.2;font:850 1rem/1.2 Nunito,system-ui,sans-serif;padding:8px 6px;border-radius:6px}
+.steps button:hover{background:#f5dba2}
+.steps span{font:700 1rem Barlow,sans-serif;letter-spacing:.02em;color:#8b3c2d}
+.steps button[aria-current=true]{color:#096557}
+.steps button[aria-current=true] span{background:#0d5d51;color:white;border-radius:5px;padding:2px 6px;margin:-2px -6px}
+.note{margin:18px auto 14px;max-width:77ch;text-align:center;line-height:1.55;font-size:1.02em;color:#e8f3e9}
+.note strong{color:var(--gold)}
+footer{border-top:1px solid #e6ca8e4d;padding:14px 0 0;color:#bad6d1;font-size:.9rem;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.details{margin:12px 0 20px;color:#d8e8e3}
+summary{font-weight:800;cursor:pointer;text-align:center}
+.details p{max-width:76ch;margin:12px auto;font-size:.96rem}
+@media(max-width:750px){.seal{display:none}.steps button{flex-direction:column;font-size:.91rem;gap:5px;text-align:center}.byline{font-size:.84rem;letter-spacing:.07em}.nav{font-size:.88rem}.details p{font-size:.91rem}.note{font-size:.97rem}footer{justify-content:center;text-align:center}footer nav{justify-content:center}}
+@media(max-width:560px){.nav>a:first-child{display:none}.go{padding:.65em .86em;font-size:.88rem}.go svg{display:none}h1{font-size:clamp(1.18rem,6vw,1.72rem)}.byline{font-size:.78rem}.frame{padding:2px;border-radius:9px}video{border-radius:7px}main{width:95%;padding-top:19px}.steps{padding:10px 7px}.steps button{font-size:.86rem;padding:6px 4px}.steps span{font-size:.94rem}.note{padding:0 4px}.ticket{margin-top:10px}.details,footer{font-size:.89rem}.details{padding:0 6px}.mast{min-width:0}.go{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mast">
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="#ffedbc" stroke-width="2.1" stroke-linejoin="round"><rect x="5" y="12" width="32" height="21" rx="3"/><path d="M6 14l15 11 15-11M7 32l10-10m18 10L25 22"/></svg></div>
+<div><h1>Skyfold Express</h1><div class="byline">SmartSpectra demo &nbsp; · &nbsp; 47 seconds</div></div>
+</div>
+<nav class="nav" aria-label="Game"><a href="https://github.com/kudala-bharani/skyfold-express#play-with-smartspectra">Camera setup</a><a class="go" href="play/"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1L11 7 1 13Z" fill="currentColor"/></svg>Play in browser</a></nav>
+</header>
+<div class="frame"><video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" style="height:auto" aria-label="Two hands-free railway crossings using live Presage SmartSpectra head controls" aria-describedby="intro">
+<source src="live.mp4" type="video/mp4">
+<track kind="captions" src="live.en.vtt" srclang="en" label="English">
+<a href="live.mp4">Watch the MP4</a>
+</video></div>
+<nav class="ticket" aria-label="Play from a moment">
+<ol class="steps">
+<li><button type="button" data-start="0"><span>0:00</span> Meet Pip</button></li>
+<li><button type="button" data-start="10"><span>0:10</span> Catch a star</button></li>
+<li><button type="button" data-start="14"><span>0:14</span> Fold the rails</button></li>
+<li><button type="button" data-start="28"><span>0:28</span> Bellflower Pier</button></li>
+</ol>
+</nav>
+<p class="note" id="intro">The red dot follows my head. I lean until the two brass arcs form a ring, then <strong>hold still for 1.15 seconds</strong> to join the rails. The blink counter runs independently in this mode.</p>
+<details class="details"><summary>About the recording and how to play</summary>
+<p>This is one continuous take at normal speed on a Mac mini with an iPhone as the webcam. Presage SmartSpectra tracks my eye landmarks and blinks locally. At 0:16 the ticket reads “Dwell joined rail.” The view turns to reveal a gap of 3.7 train lengths before the islands come together.</p>
+<p>The recorder captures the game, movement dot and action labels. It leaves out the camera feed, microphone and key. I added the game’s own music and effects after recording. English captions are available from the video controls.</p>
+<p><a href="play/">Play in your browser</a> with a mouse, touch or keyboard. Drag left at the first stop, then tap the green check or press Space. For live camera controls, follow the <a href="https://github.com/kudala-bharani/skyfold-express/blob/main/docs/DESKTOP.md">desktop instructions</a> with your own Presage key. The browser game never asks for a key.</p>
+</details>
+<footer><span>Skyfold Express &nbsp;·&nbsp; Bharani Kudala</span><nav aria-label="More resources"><a href="live.mp4">Open MP4</a><a href="live.en.vtt" download>Captions</a><a href="https://github.com/kudala-bharani/skyfold-express">Source code</a></nav></footer>
+</main>
+<script>
+const film=document.querySelector('#film');
+const cues=Array.from(document.querySelectorAll('[data-start]'));
+function update(){
+  const next=cues.findIndex(item=>Number(item.dataset.start)>film.currentTime);
+  cues.forEach((item,i)=>{if(i===(next<0?cues.length:next)-1)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current')});
+}
+for(const button of cues)button.addEventListener('click',()=>{
+  film.currentTime=Number(button.dataset.start);
+  film.play().catch(()=>film.focus());
+});
+film.addEventListener('timeupdate',update); update();
+</script>
+</body></html>
