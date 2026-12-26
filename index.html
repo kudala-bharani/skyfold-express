@@ -54,6 +54,53 @@ summary{font-weight:800;cursor:pointer;text-align:center}
 .details p{max-width:76ch;margin:12px auto;font-size:.96rem}
 @media(max-width:750px){.seal{display:none}.steps button{flex-direction:column;font-size:.91rem;gap:5px;text-align:center}.byline{font-size:.84rem;letter-spacing:.07em}.nav{font-size:.88rem}.details p{font-size:.91rem}.note{font-size:.97rem}footer{justify-content:center;text-align:center}footer nav{justify-content:center}}
 @media(max-width:560px){.nav>a:first-child{display:none}.go{padding:.65em .86em;font-size:.88rem}.go svg{display:none}h1{font-size:clamp(1.18rem,6vw,1.72rem)}.byline{font-size:.78rem}.frame{padding:2px;border-radius:9px}video{border-radius:7px}main{width:95%;padding-top:19px}.steps{padding:10px 7px}.steps button{font-size:.86rem;padding:6px 4px}.steps span{font-size:.94rem}.note{padding:0 4px}.ticket{margin-top:10px}.details,footer{font-size:.89rem}.details{padding:0 6px}.mast{min-width:0}.go{white-space:nowrap}}
+.nav .compare{color:var(--gold)}
+.shortcut{display:flex;gap:16px;align-items:center;justify-content:center;margin:15px auto 8px;color:var(--ink);background:#fff0ce;border:1px solid #f6c575;box-shadow:inset 0 0 0 4px #fff0ce,inset 0 0 0 5px #cda368;border-radius:10px;padding:19px 22px}
+.route-map{flex:none;width:91px;height:65px}
+h2{font:825 clamp(1.45rem,3vw,2.05rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0}
+.shortcut p,.collection p,.ride p{font-size:.98rem;line-height:1.4;margin:6px 0 0}
+.shortcut p{max-width:43ch;font-weight:705}
+.shortcut .go{margin-left:auto;white-space:nowrap;background:#0c5e56;color:#fff5db;padding:.73em 1.15em;box-shadow:0 3px 0 #093e41}
+.shortcut .go:hover{background:#176d64}
+.ride{padding:17px 6px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.ride a{font:815 1.28rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.017em;color:var(--gold)}
+.ride p,.collection p{color:#d7eae5}
+.ride b{color:#fff4d6}
+.collection{border-top:1px solid var(--line,#e6ca8e4d);margin:18px 0 26px;padding-top:26px;text-align:center}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:11px;padding:0;margin:19px 0 0}
+.post{display:block;color:#0f3b40;padding:6px 6px 8px;background:var(--cream);border-radius:3px;box-shadow:1px 3px 3px #00181e51;text-decoration:none}
+.post img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:2px}
+.post span{display:flex;align-items:center;font-size:.91rem;font-weight:895;text-align:left;gap:7px;line-height:1.1;padding:8px 3px 0}
+.post small{font:700 .91rem/1 Barlow,sans-serif;color:#95422f}
+.post:hover{background:#fff9e4;color:#8d3b2b}
+dialog{border:1px solid #ffd082;background:#123b43;color:var(--cream);border-radius:12px;width:min(1020px,94vw);padding:8px;margin:auto;max-height:94svh}
+dialog::backdrop{background:#00151bec}
+dialog img{width:100%;height:auto;aspect-ratio:16/9;max-height:72svh;object-fit:contain;display:block;border-radius:6px}
+dialog header{margin:0 0 9px 12px;gap:12px}
+dialog h2{font-size:clamp(1.24rem,3vw,1.7rem)}
+dialog button{font:800 .95rem/1 Nunito,sans-serif;cursor:pointer;background:#11343a;color:#ffe3a1;border:1px solid #e2b76695;min-width:40px;min-height:40px;border-radius:60px;padding:0 12px}
+dialog button:hover{color:#123b43;background:var(--cream)}
+dialog nav{display:flex;gap:7px}
+dialog p{text-align:center;margin:10px auto 5px;padding:0 8px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+  .post{transition:transform .18s ease,box-shadow .18s}
+  .post:hover,.post:focus-visible{transform:translateY(-5px) rotate(-1deg);box-shadow:1px 11px 8px #001a2251}
+}
+@media(max-width:840px){.cards{grid-template-columns:repeat(2,1fr)}.route-map{width:73px}.shortcut .go{font-size:.91rem}}
+@media(max-width:690px){.route-map{display:none}.shortcut p{font-size:.9rem}.ride{gap:22px}.ride p,.collection p{font-size:.91rem}.ride a{font-size:1.1rem}}
+@media(max-width:560px){
+  .shortcut{padding:17px 16px 18px;display:grid;grid-template-columns:66px 1fr;gap:12px 13px}
+  .shortcut .go{margin:0 auto;grid-column:1/-1;padding:.62em 1.25em;font-size:.94rem}
+  .shortcut h2{font-size:clamp(1.14rem,5.35vw,1.47rem)}
+  .shortcut p{line-height:1.34}.route-map{display:block;width:66px}
+  .ride{padding:16px 9px;grid-template-columns:1fr;gap:18px}.ride a{font-size:1.19rem}.ride p{margin-top:5px}
+  .cards{gap:8px}.post span{font-size:.83rem;gap:5px;min-height:2em}.post small{font-size:.78rem}
+  .collection{margin:12px 0 23px;padding-top:19px}
+  dialog header{flex-wrap:wrap;margin:3px 2px 9px}
+  dialog h2{font-size:1.1rem}dialog button{font-size:.82rem;min-width:36px;padding:5px 8px}
+  dialog p{font-size:.94rem}
+}
+@media(max-width:359px){.route-map{display:none}.shortcut{display:flex;flex-direction:column;text-align:center}.byline{letter-spacing:0;font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -63,7 +110,7 @@ summary{font-weight:800;cursor:pointer;text-align:center}
 <div class="seal" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" stroke="#ffedbc" stroke-width="2.1" stroke-linejoin="round"><rect x="5" y="12" width="32" height="21" rx="3"/><path d="M6 14l15 11 15-11M7 32l10-10m18 10L25 22"/></svg></div>
 <div><h1>Skyfold Express</h1><div class="byline">SmartSpectra demo &nbsp; · &nbsp; 47 seconds</div></div>
 </div>
-<nav class="nav" aria-label="Game"><a href="https://github.com/kudala-bharani/skyfold-express#play-with-smartspectra">Camera setup</a><a class="go" href="play/"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1L11 7 1 13Z" fill="currentColor"/></svg>Play in browser</a></nav>
+<nav class="nav" aria-label="Game"><a class="compare" href="replay/">Compare controls</a><a class="go" href="play/"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1L11 7 1 13Z" fill="currentColor"/></svg>Play in browser</a></nav>
 </header>
 <div class="frame"><video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" style="height:auto" aria-label="Two hands-free railway crossings using live Presage SmartSpectra head controls" aria-describedby="intro">
 <source src="live.mp4" type="video/mp4">
@@ -79,24 +126,96 @@ summary{font-weight:800;cursor:pointer;text-align:center}
 </ol>
 </nav>
 <p class="note" id="intro">The red dot follows my head. I lean until the two brass arcs form a ring, then <strong>hold still for 1.15 seconds</strong> to join the rails. The blink counter runs independently in this mode.</p>
+<section class="shortcut" aria-labelledby="compare-title">
+<svg class="route-map" viewBox="0 0 112 78" aria-hidden="true" fill="none">
+<rect x="1" y="1" width="110" height="76" rx="9" stroke="#c69150" stroke-width="2" fill="#0b3a40"/>
+<path d="M7 39h98M56 6v66" stroke="#86a39a" stroke-width="1.6" stroke-dasharray="2 4"/>
+<path d="M9 56H26C44 56 40 39 56 39S72 22 86 22H103" stroke="#9fe3bf" stroke-width="3"/>
+<path d="m26 45 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffce76" stroke="#fff0b6"/>
+<circle cx="86" cy="22" r="10" stroke="#ffce76" stroke-width="3"/>
+<circle cx="61" cy="38" r="6" fill="#e66549" stroke="#fff6d4" stroke-width="2"/>
+</svg>
+<div><h2 id="compare-title">One lean, two railways</h2>
+<p>Replay my movement at Bellflower Pier with and without height assistance. Then take over both trains.</p></div>
+<a class="go" href="replay/">Compare controls <span aria-hidden="true">→</span></a>
+</section>
+<section class="ride" aria-label="Play without a camera or key">
+<div><a href="play/?sideways">Try Sideways only <span aria-hidden="true">↗</span></a>
+<p>Use just left and right. At the first stop, move <b>right for the star</b>, then <b>left for the rail</b>. The game supplies the height and waits for a steady hold.</p></div>
+<div><a href="play/?switch">Play with one switch <span aria-hidden="true">↗</span></a>
+<p>Pip steers for you. Press <b>Space</b> or tap the sky when the prompt turns green. Missed a choice? It comes around again. Change the timing in Settings.</p></div>
+</section>
 <details class="details"><summary>About the recording and how to play</summary>
-<p>This is one continuous take at normal speed on a Mac mini with an iPhone as the webcam. Presage SmartSpectra tracks my eye landmarks and blinks locally. At 0:16 the ticket reads “Dwell joined rail.” The view turns to reveal a gap of 3.7 train lengths before the islands come together.</p>
+<p>This is one continuous take at normal speed on a Mac mini with an iPhone as the webcam. Presage SmartSpectra tracks my eye landmarks and blinks locally. To try the same controls, enable <b>Hold to join</b> and <b>Sideways only</b>. At 0:16 the ticket reads “Dwell joined rail.” The view turns to reveal a gap of 3.7 train lengths before the islands come together.</p>
 <p>The recorder captures the game, movement dot and action labels. It leaves out the camera feed, microphone and key. I added the game’s own music and effects after recording. English captions are available from the video controls.</p>
 <p><a href="play/">Play in your browser</a> with a mouse, touch or keyboard. Drag left at the first stop, then tap the green check or press Space. For live camera controls, follow the <a href="https://github.com/kudala-bharani/skyfold-express/blob/main/docs/DESKTOP.md">desktop instructions</a> with your own Presage key. The browser game never asks for a key.</p>
 </details>
-<footer><span>Skyfold Express &nbsp;·&nbsp; Bharani Kudala</span><nav aria-label="More resources"><a href="live.mp4">Open MP4</a><a href="live.en.vtt" download>Captions</a><a href="https://github.com/kudala-bharani/skyfold-express">Source code</a></nav></footer>
+<section class="collection" aria-labelledby="photos">
+<h2 id="photos">Postcards from the rest of the route</h2>
+<p>Four scenes from the game beyond the two live crossings. Open a postcard for a closer look.</p>
+<ul class="cards">
+<li><a class="post" href="post/copper.jpg" data-note="Two gaps at sunset. You can join them in either order."><img loading="lazy" width="1920" height="1080" src="post/copper.jpg" alt="Three sections of floating track with a clock tower in the sunset."><span><small>03</small>Copper Junction</span></a></li>
+<li><a class="post" href="post/firefly.jpg" data-note="Fireflies trace a familiar shape above the waterwheel."><img loading="lazy" width="1920" height="1080" src="post/firefly.jpg" alt="Pip carries a jar of sunlight as a whale made of fireflies swims overhead."><span><small>04</small>Firefly Falls</span></a></li>
+<li><a class="post" href="post/frostglass.jpg" data-note="A telescope points past the snowy ridge. Look just above the steam."><img loading="lazy" width="1920" height="1080" src="post/frostglass.jpg" alt="The engine passes an observatory beneath the aurora."><span><small>05</small>Frostglass Peak</span></a></li>
+<li><a class="post" href="post/northlight.jpg" data-note="Six deliveries and six stars unlock Pip’s indigo Night Mail engine."><img loading="lazy" width="1920" height="1080" src="post/northlight.jpg" alt="Pip and his indigo engine pass a lighthouse under two sky whales."><span><small>06</small>Northlight Beacon</span></a></li>
+</ul>
+</section>
+<dialog aria-labelledby="place" aria-describedby="story">
+<header><h2 id="place" aria-live="polite"></h2><nav aria-label="Postcards">
+<button id="prev" type="button" aria-label="Previous station">←</button>
+<button id="next" type="button" aria-label="Next station">→</button>
+<button id="close" type="button" autofocus>Close</button>
+</nav></header>
+<img id="picture" alt=""><p id="story"></p>
+</dialog>
+<footer><span>Skyfold Express &nbsp;·&nbsp; Bharani Kudala</span><nav aria-label="More resources"><a href="https://github.com/kudala-bharani/skyfold-express#play-with-smartspectra">Camera setup</a><a href="live.mp4">Open MP4</a><a href="live.en.vtt" download>Captions</a><a href="https://github.com/kudala-bharani/skyfold-express">Source code</a></nav></footer>
 </main>
 <script>
 const film=document.querySelector('#film');
+const quiet=new URLSearchParams(location.search).has('quiet');
+if(quiet)film.muted=true;
 const cues=Array.from(document.querySelectorAll('[data-start]'));
 function update(){
   const next=cues.findIndex(item=>Number(item.dataset.start)>film.currentTime);
   cues.forEach((item,i)=>{if(i===(next<0?cues.length:next)-1)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current')});
 }
-for(const button of cues)button.addEventListener('click',()=>{
-  film.currentTime=Number(button.dataset.start);
-  film.play().catch(()=>film.focus());
-});
-film.addEventListener('timeupdate',update); update();
+function seek(t,play){
+  if(film.readyState>0)film.currentTime=t;
+  else{
+    film.addEventListener('loadedmetadata',()=>{film.currentTime=t},{once:true});
+    film.load();
+  }
+  if(play)film.play().catch(()=>film.focus());
+}
+for(const button of cues)button.addEventListener('click',()=>seek(Number(button.dataset.start),true));
+film.addEventListener('timeupdate',update);update();
+function readLink(){
+  const timestamps={pier:28.8,star:11.1,join:14.45};
+  const t=timestamps[location.hash.slice(1)];
+  if(Number.isFinite(t))seek(t,false);
+}
+readLink();addEventListener('hashchange',readLink);
+const cards=Array.from(document.querySelectorAll('.post'));
+const lightbox=document.querySelector('dialog');
+let showing=0;
+function showCard(i){
+  showing=(i+cards.length)%cards.length;
+  const source=cards[showing], picture=document.querySelector('#picture');
+  picture.src=source.href; picture.alt=source.querySelector('img').alt;
+  document.querySelector('#place').textContent=source.querySelector('span').lastChild.textContent;
+  document.querySelector('#story').textContent=source.dataset.note;
+}
+if(lightbox.showModal){
+  cards.forEach((card,i)=>card.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();film.pause();showCard(i);lightbox.showModal();
+  }));
+  document.querySelector('#prev').onclick=()=>showCard(showing-1);
+  document.querySelector('#next').onclick=()=>showCard(showing+1);
+  document.querySelector('#close').onclick=()=>lightbox.close();
+  lightbox.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showCard(showing+(e.key==='ArrowRight'?1:-1))}
+  });
+}
 </script>
 </body></html>
