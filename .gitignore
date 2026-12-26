@@ -1,0 +1,10 @@
+node_modules/
+.work/
+.runtime/
+.env*
+.DS_Store
+*.log
+*.pem
+*.mov
+*.webm
+*.mp4

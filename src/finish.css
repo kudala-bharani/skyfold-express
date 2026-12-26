@@ -1,0 +1,433 @@
+/* Interaction, choreography and visual hierarchy. */
+#coach {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#coach svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px #06233145);
+}
+#lesson-hand {
+  width: 78px;
+  height: 88px;
+  margin: -6px 0 0 -39px;
+  transform-origin: 39px 6px;
+}
+#lesson-head {
+  width: 74px;
+  height: 74px;
+  margin: -37px;
+}
+#lesson-arrow {
+  width: 64px;
+  height: 34px;
+  margin: -17px 0 0 -32px;
+}
+#lesson-ring {
+  width: 80px;
+  height: 80px;
+  margin: -40px;
+}
+#joint-layer .pair:not(.bonus) {
+  --diam: clamp(43px, 8.75vmin, 101px);
+}
+#joint-layer .pair.chosen .dash {
+  background: repeating-linear-gradient(to right, #fff0a3 0, #ffcc60 6px, transparent 7px, transparent 12px);
+}
+body:not(.still) .pair.matched .valid .icon {
+  animation: lock-pop 0.43s cubic-bezier(0.2, 0.85, 0.41, 1) both;
+}
+@keyframes lock-pop {
+  0% {
+    scale: 0.22;
+    rotate: -18deg;
+  }
+  51% {
+    scale: 1.3;
+    rotate: 5deg;
+  }
+  73% {
+    scale: 0.94;
+    rotate: -2deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+body:not(.still) #prompt.active #prompt-medal {
+  animation: lock-pop 0.38s ease-out both;
+}
+body:not(.still) #star-box:not([hidden]) {
+  animation: star-entry 0.38s ease-out both;
+}
+@keyframes star-entry {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-height: 400px) {
+  #joint-layer .pair:not(.bonus) {
+    --diam: 39px;
+  }
+}
+
+.tutorial-purpose {
+  text-align: center;
+  max-width: 27em;
+  margin: 0 auto 1em;
+}
+.how-body {
+  margin: 0 auto;
+  max-width: 530px;
+}
+.how-body .aside {
+  margin-top: 0.38em;
+}
+.how-body .field-note {
+  margin-top: 0.78em;
+}
+.how-body .field-note summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  padding: 0.15em 0.23em 0.15em 0;
+  font-weight: 900;
+  color: #1c5653;
+  cursor: pointer;
+}
+.how-body .field-note summary::-webkit-details-marker {
+  display: none;
+}
+.how-body .field-note summary::after {
+  content: '+';
+  margin-left: 0.18em;
+  font-size: 1.12em;
+}
+.how-body details[open] summary::after {
+  content: '−';
+}
+.how-body .field-note svg {
+  width: 1.4em;
+  height: 1.4em;
+  color: #ac5720;
+  fill: #ffbf44;
+}
+.how-body .field-note p {
+  margin-top: 0.34em;
+  font-size: 0.93em;
+}
+@media (max-height: 640px) {
+  .tutorial-purpose {
+    display: none;
+  }
+  #workshop {
+    margin-top: 0;
+  }
+}
+
+/* A circular cut, edged like the glass on a brass railway lamp. */
+#wipe {
+  opacity: 1;
+  background: none;
+  visibility: hidden;
+  transition: visibility 0s linear 0.41s;
+  overflow: hidden;
+}
+#wipe.cover {
+  visibility: visible;
+  transition: none;
+}
+#wipe > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#wipe .aperture {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: scale(1);
+  transition: transform 0.38s cubic-bezier(0.25, 0.67, 0.36, 1);
+}
+#wipe.cover .aperture {
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.39, 0.02, 0.66, 0.57);
+}
+#wipe .post-horn {
+  position: absolute;
+  width: clamp(98px, 19vmin, 186px);
+  height: auto;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 4px 0 #041e2c);
+  opacity: 0;
+  scale: 1.23;
+  transition:
+    opacity 0.16s,
+    scale 0.25s ease-in-out;
+}
+#wipe.cover .post-horn {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.11s 0.127s,
+    scale 0.15s 0.113s ease-out;
+}
+.still #wipe {
+  display: none;
+}
+body:not(.still) .logotype {
+  animation: crest-in 1.16s cubic-bezier(0.17, 0.84, 0.28, 1.05) both;
+}
+@keyframes crest-in {
+  0%,
+  26% {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 -12%;
+    rotate: 3deg;
+  }
+  64% {
+    opacity: 1;
+    scale: 1.05;
+    translate: 0 1%;
+    rotate: -1deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+body:not(.still) .logotype .sheen {
+  animation: shine 10s 1.21s ease-in-out infinite;
+}
+@keyframes shine {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  3%,
+  11% {
+    opacity: 0.62;
+  }
+  15%,
+  100% {
+    opacity: 0;
+    transform: translateX(801px);
+  }
+}
+body:not(.still) .logotype .marquee-sparks use {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marquee 4.45s 0.85s ease-in-out infinite;
+}
+.logotype .marquee-sparks use:nth-child(even) {
+  animation-delay: 1.12s !important;
+}
+.logotype .marquee-sparks use:nth-child(3) {
+  animation-delay: 1.82s !important;
+}
+@keyframes marquee {
+  0%,
+  36%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  12% {
+    scale: 0.82;
+    rotate: -6deg;
+  }
+  21% {
+    scale: 1.15;
+    rotate: 5deg;
+    fill: #fffbe4;
+  }
+}
+#compass > #compass-tap {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  border-radius: 18px;
+  background: none;
+  cursor: crosshair;
+  border: 0;
+  box-shadow: none;
+  touch-action: none;
+}
+#compass > #compass-tap:disabled {
+  pointer-events: none;
+}
+#compass > #compass-tap:focus-visible {
+  outline: 3px solid #fff7d9;
+}
+#compass:has(#compass-tap:enabled:hover) {
+  box-shadow:
+    inset 0 0 0 2px #ffd275,
+    0 0 18px #ffdc9699;
+}
+@media (max-width: 420px) {
+  #prompt-wrap {
+    max-width: calc(100% - 0.96em);
+  }
+}
+@media (max-height: 445px) {
+  #compass {
+    transform: scale(0.83);
+    transform-origin: bottom right;
+  }
+}
+
+/* The railway map and its matching set of snapshots. */
+#sheet.route {
+  width: min(50em, max(44em, 113vh));
+}
+#sheet.route #sheet-title {
+  margin-bottom: 0.24em;
+}
+.route-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.43em 1.46em;
+  margin: 0.27em 0 0.8em;
+}
+.route-summary p {
+  font-weight: 880;
+  font-size: 1.02em;
+}
+.atlas-select {
+  display: flex;
+  padding: 0.15em;
+  border-radius: 2em;
+  background: #efd592;
+  border: 1px solid #c69148;
+}
+.atlas-select button {
+  min-height: 2.5em;
+  padding: 0.25em 0.97em;
+  gap: 0.4em;
+  font-size: 0.88em;
+  font-weight: 920;
+  border-radius: 2em;
+  color: #472e1f;
+}
+.atlas-select button[aria-pressed='true'] {
+  color: #fff8e7;
+  background: #0d444e;
+  box-shadow: 0 0.12em 0.19em #7f4b2966;
+}
+.atlas-select button:focus-visible {
+  outline-color: #9e3c25;
+}
+#sheet.route .stops {
+  margin-top: 0.45em;
+}
+#route-note {
+  margin-top: 0.66em;
+}
+#sheet.route .buttons {
+  margin-top: 0.89em;
+}
+#travel-photos .visited:hover {
+  transform: rotate(-1.1deg) translateY(-2px);
+}
+#travel-photos .visited:nth-child(even):hover {
+  transform: rotate(1.1deg) translateY(-2px);
+}
+body.still #travel-photos .visited:hover {
+  transform: none;
+}
+@media (max-width: 555px) {
+  .route-summary {
+    font-size: 0.94em;
+  }
+  .atlas-select button {
+    font-size: 1em;
+  }
+  #sheet.route .buttons {
+    gap: 0.55em;
+  }
+}
+@media (max-height: 700px) and (min-width: 700px) {
+  #sheet.route {
+    width: min(44em, 106vh);
+  }
+  #sheet.route .paper {
+    padding: 1.2em 1.37em 1.5em;
+  }
+  #sheet.route #sheet-title {
+    font-size: 1.96em;
+    margin: 0;
+  }
+  .route-summary {
+    margin: 0.31em 0 0.54em;
+  }
+}
+
+/* Three secondary actions should leave a visible margin even on a tall phone. */
+@media (max-aspect-ratio: 1059/1000) and (max-width: 555px) {
+  .launch .foot {
+    gap: 0.39em;
+  }
+  .launch .foot .tiny {
+    font-size: min(3.42vw, max(11px, 0.835em));
+    gap: 0.32em;
+    padding-inline: 0.78em;
+    min-height: 36px;
+  }
+}
+@media (min-aspect-ratio: 106/100) and (max-height: 510px) {
+  .launch .foot {
+    gap: 0.55em;
+  }
+  .launch .foot .tiny {
+    font-size: max(10.8px, 0.88em);
+    min-height: 32px;
+    padding-inline: 0.84em;
+  }
+}
+@media (min-aspect-ratio: 106/100) and (max-width: 690px) {
+  .launch .foot {
+    gap: 0.43em;
+  }
+  .launch .foot .tiny {
+    font-size: min(2.08vw, 11.8px);
+    padding-inline: 0.82em;
+    min-height: 32px;
+  }
+  .launch .foot .tiny svg {
+    display: none;
+  }
+}
+@media (max-width: 364px) {
+  .route .kicker {
+    font-size: 0.84em;
+  }
+  #sheet.route #sheet-title {
+    font-size: 1.98em;
+  }
+  #sheet.route .paper {
+    padding: 1.2em 1.12em 1.4em;
+  }
+}

@@ -1,0 +1,159 @@
+/* Keep the photographed ticket visible from the first to the last frame.
+   The enamel controls attach below it and never cover the recorded image. */
+#sheet.viewer:has(#screening) .paper {
+  padding: 1.13em 1.5em 1.32em;
+}
+#sheet.viewer:has(#screening) #sheet-title {
+  margin: 0.13em 0 0.34em;
+  font-size: 2.08em;
+}
+#sheet.viewer:has(#screening) #live-notice {
+  margin-bottom: 0.6em;
+  padding-block: 0.42em;
+}
+#sheet.viewer:has(#screening) .buttons {
+  margin-top: 0.75em;
+}
+#clip-video:has(+ #screening:not(:empty)) {
+  margin-bottom: 0;
+  border-radius: 0.66em 0.66em 0 0;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  cursor: pointer;
+}
+#screening {
+  container-type: inline-size;
+}
+#screening:not(:empty) {
+  margin-bottom: 0.65em;
+}
+#screening .screen-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.66em;
+  background: linear-gradient(#184654, #102f40);
+  border-radius: 0 0 0.7em 0.7em;
+  border-top: 1px solid #d0a465;
+  padding: 0.38em 0.68em;
+  color: var(--cream);
+  font-size: clamp(14px, 1.83vmin, 17px);
+}
+#screening button {
+  flex: none;
+  border-radius: 50%;
+  min-height: 2.38em;
+  min-width: 2.38em;
+}
+#screening .screen-play {
+  background: linear-gradient(#ffe692, #ffb334);
+  box-shadow:
+    inset 0 0 0 1px #fff4c0,
+    0 2px 0 #071f2a;
+  color: var(--ink);
+}
+#screening .screen-sound {
+  color: #ffe49d;
+}
+#screening .screen-position {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  height: 2.38em;
+  cursor: ew-resize;
+  accent-color: var(--gold);
+  color-scheme: dark;
+}
+#screening .screen-position:disabled {
+  cursor: default;
+}
+#screening .screen-time {
+  white-space: nowrap;
+  font:
+    700 1.1em/1 Barlow,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.023em;
+}
+#screening .screen-stops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  padding-left: 0.52em;
+  border-left: 1px dashed #f3c779b3;
+}
+#screening .screen-stops button {
+  padding: 0.35em 0.56em;
+  gap: 0.4em;
+  font-size: 0.96em;
+  border-radius: 0.55em;
+  white-space: nowrap;
+}
+#screening .screen-stops svg {
+  width: 1.13em;
+  height: 1.13em;
+  color: var(--gold);
+}
+#screening .screen-stops button:is(:hover, [aria-current='true']),
+#screening .screen-sound:hover {
+  background: #628d943f;
+}
+#screening :is(input, button):focus-visible {
+  outline: 2px solid #fff5c8;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px #0e2c3a;
+}
+#screening .screen-note:not(:empty) {
+  margin-top: 0.46em;
+  text-align: center;
+  font-size: 0.96em;
+  color: #873927;
+}
+@container (max-width: 41rem) {
+  #screening .screen-bar {
+    flex-wrap: wrap;
+    row-gap: 0.28em;
+  }
+  #screening .screen-stops {
+    flex: 1 0 100%;
+    padding: 0.28em 0 0;
+    border-left: none;
+    border-top: 1px dashed #f3c779b3;
+  }
+}
+@container (max-width: 22rem) {
+  #screening .screen-bar {
+    column-gap: 0.42em;
+    padding-inline: 0.42em;
+  }
+  #screening .screen-stops {
+    flex-wrap: wrap;
+  }
+  #screening .screen-stops button {
+    padding-inline: 0.4em;
+  }
+  #screening .screen-stops svg {
+    display: none;
+  }
+}
+@media (max-width: 540px), (max-height: 590px) {
+  #sheet.viewer:has(#screening) .paper {
+    padding: 1em 1.05em 1.14em;
+  }
+  #sheet.viewer:has(#screening) #sheet-title {
+    font-size: 1.65em;
+  }
+  #sheet.viewer:has(#screening) #dismiss {
+    right: -0.46em;
+  }
+  #sheet.viewer:has(#screening) .buttons {
+    gap: 0.7em;
+    font-size: 0.93em;
+  }
+  #sheet.viewer:has(#screening) .ticket {
+    padding-inline: 1.05em;
+  }
+  #sheet.viewer #clip-video {
+    max-height: min(54vh, max(9.5em, 100dvh - 16.5em));
+  }
+}

@@ -1,0 +1,166 @@
+#workshop {
+  --brass: #f8bb4b;
+  position: relative;
+  isolation: isolate;
+  margin: 0.68em auto 0.9em;
+  border-radius: 1.02em;
+  width: 100%;
+  max-width: 530px;
+  color: var(--cream);
+  background: #153749;
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 0 0 2px #edc071,
+    0 4px 0 #b1713633;
+}
+#workshop .wk-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  border-radius: calc(1.02em - 2px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#workshop .wk-play:active {
+  cursor: grabbing;
+}
+#workshop .wk-window {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 56/19;
+  min-height: 126px;
+  max-height: 180px;
+  background: linear-gradient(#98e6dc, #fff4d5);
+}
+#workshop .wk-strip {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 3px;
+  height: 44px;
+  padding: 4px 4px 4px 5.24em;
+  width: 100%;
+  color: #fff4d8;
+  background: #153749;
+  pointer-events: none;
+  font-size: clamp(13px, 0.97em, 17px);
+  font-weight: 930;
+}
+#workshop .wk-strip > span {
+  display: flex;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.29em;
+  border-radius: 0.68em;
+}
+#workshop .wk-strip i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  width: 1.36em;
+  height: 1.36em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-weight: 980;
+  line-height: 1;
+  font-size: 0.85em;
+}
+#workshop .wk-join svg {
+  width: 1.32em;
+  height: 1.32em;
+  padding: 0.12em;
+  border-radius: 50%;
+  background: #0c715e;
+  color: white;
+  stroke-width: 3.4;
+}
+#workshop .wk-drag,
+#workshop .wk-join {
+  color: #dbe8e2;
+}
+#workshop[data-phase='align'] .wk-drag {
+  background: linear-gradient(#ffe18b, var(--brass));
+  color: #302018;
+}
+#workshop[data-phase='ready'] .wk-join {
+  background: linear-gradient(#a7ffdf, #58deb3);
+  color: #113d3b;
+}
+#workshop .wk-strip .wk-finish {
+  display: none;
+  gap: 0.55em;
+  color: #ffdb84;
+}
+#workshop:not([data-phase='align']):not([data-phase='ready']) .wk-strip .wk-finish {
+  display: flex;
+}
+#workshop:not([data-phase='align']):not([data-phase='ready']) .wk-strip :is(.wk-drag, .wk-join) {
+  display: none;
+}
+#workshop[data-phase='ready'] .wk-play,
+#workshop[data-phase='arrived'] .wk-play {
+  cursor: pointer;
+}
+#workshop.wk-still .wk-strip {
+  padding-left: 4px;
+}
+#workshop .wk-auto {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 44px;
+  width: 5.1em;
+  gap: 0.25em;
+  color: #fff3d6;
+  border-radius: 0.81em;
+  font-size: clamp(13px, 0.97em, 17px);
+  font-weight: 850;
+}
+#workshop .wk-auto svg {
+  width: 1em;
+  height: 1em;
+  color: var(--brass);
+}
+#workshop .wk-auto:hover {
+  text-decoration: underline;
+}
+#workshop.wk-watching .wk-auto svg:nth-child(2),
+#workshop:not(.wk-watching) .wk-auto svg:first-child {
+  display: none;
+}
+#workshop .wk-auto:focus-visible {
+  outline: 2px solid #ffdc8e;
+  outline-offset: -3px;
+}
+#workshop .wk-play:focus-visible {
+  outline: 3px solid #116556;
+  outline-offset: 5px;
+}
+#workshop .wk-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-height: 540px) and (min-width: 620px) {
+  #workshop {
+    max-width: 400px;
+  }
+}
+@media (max-width: 350px) {
+  #workshop .wk-strip,
+  #workshop .wk-auto {
+    font-size: 12px;
+  }
+  #workshop .wk-strip > span {
+    gap: 0.14em;
+  }
+}

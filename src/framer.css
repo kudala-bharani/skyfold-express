@@ -1,0 +1,221 @@
+.framing #arrival,
+.framing #stop-label,
+.framing #star-box,
+.framing #foldReview,
+.framing #pause {
+  display: none !important;
+}
+#finder,
+#glass,
+#photo-mat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#finder {
+  isolation: isolate;
+}
+#photo-mat {
+  box-shadow: 0 0 0 200vmax #061b2f4f;
+  border: 1px solid #fff4cb66;
+}
+#photo-mat i {
+  width: clamp(18px, 4vmin, 45px);
+  aspect-ratio: 1;
+  position: absolute;
+  border: solid #fff6d2;
+  filter: drop-shadow(0 1px 2px #122c4177);
+}
+#photo-mat i:nth-child(1) {
+  top: 7px;
+  left: 7px;
+  border-width: 3px 0 0 3px;
+}
+#photo-mat i:nth-child(2) {
+  top: 7px;
+  right: 7px;
+  border-width: 3px 3px 0 0;
+}
+#photo-mat i:nth-child(3) {
+  bottom: 7px;
+  right: 7px;
+  border-width: 0 3px 3px 0;
+}
+#photo-mat i:nth-child(4) {
+  bottom: 7px;
+  left: 7px;
+  border-width: 0 0 3px 3px;
+}
+#glass {
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+#glass:active {
+  cursor: grabbing;
+}
+#camera-heading {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  display: flex;
+  gap: 0.72em;
+  align-items: center;
+}
+#camera-heading .shot-title {
+  text-shadow:
+    0 1px 4px #143247,
+    0 0 14px #071828ed;
+  color: #fff9e8;
+  line-height: 1.2;
+}
+#camera-heading h2 {
+  font-size: 1.2em;
+}
+#camera-heading .kicker {
+  font-size: 0.78em;
+}
+#camera-heading .tiny {
+  background: #133443ee;
+  box-shadow:
+    inset 0 0 0 1.5px #ffda8d,
+    0 3px 9px #0b263152;
+}
+.shot-tools {
+  position: absolute;
+  left: 50%;
+  bottom: var(--gutter);
+  translate: -50% 0;
+  background: linear-gradient(145deg, #15394afd, #092935f5);
+  color: #fff4d4;
+  border: 2px solid #0d2937;
+  box-shadow:
+    inset 0 0 0 1.8px #ffd681,
+    0 4px 12px #0b243c69;
+  width: min(40em, calc(100vw - 1.9em));
+  border-radius: 1.5em;
+  padding: 0.87em 1.27em 0.96em;
+  pointer-events: auto;
+}
+.shot-controls,
+.shot-actions,
+.shot-controls label span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.67em;
+}
+.shot-controls {
+  gap: 1.35em;
+}
+.shot-tools label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.15em;
+}
+.shot-tools label span {
+  justify-content: flex-start;
+  font-weight: 880;
+  color: #ffdb8d;
+  font-size: 0.92em;
+}
+.shot-tools label svg {
+  width: 1.14em;
+  height: 1.14em;
+}
+.shot-tools input {
+  width: 100%;
+  min-width: 0;
+  cursor: ew-resize;
+  accent-color: #ffd263;
+  height: 1.49em;
+  touch-action: none;
+}
+.shot-tools .tiny {
+  padding: 0.46em;
+  box-shadow: none;
+  border: 1px solid #ffe09b7d;
+}
+.shot-tools .ticket {
+  font-size: 0.98em;
+  white-space: nowrap;
+  padding: 0.85em 1.2em;
+}
+.shot-tools .ticket svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+#framing-help {
+  font-size: 0.89em;
+  color: var(--cream);
+  font-weight: 775;
+  text-align: center;
+  margin: 0 0 0.71em;
+}
+.framing #live-strip,
+.framing #tracking {
+  z-index: 5;
+}
+.framing #live-strip {
+  pointer-events: auto;
+}
+@media (max-width: 800px) {
+  .framing.live .shot-title {
+    display: none;
+  }
+  .shot-controls {
+    gap: 0.83em;
+  }
+  #camera-heading .shot-title h2 {
+    font-size: 1.09em;
+  }
+}
+@media (max-width: 525px) {
+  .shot-tools {
+    width: min(27em, calc(100vw - 1.9em));
+    padding: 0.83em 1.3em 1.1em;
+  }
+  .shot-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8em 1.6em;
+  }
+  .shot-actions {
+    grid-column: 1/-1;
+    gap: 1em;
+  }
+  .shot-tools .tiny {
+    padding: 0.7em;
+  }
+  .shot-tools input {
+    height: 1.95em;
+  }
+  .shot-tools .ticket {
+    font-size: 1.05em;
+    padding: 0.78em 1.65em;
+  }
+  #framing-help {
+    margin: 0.15em 0 0.65em;
+    font-size: 0.98em;
+  }
+}
+@media (max-height: 500px) {
+  .shot-tools {
+    font-size: 11.7px;
+    width: min(45em, 94vw);
+    padding: 0.58em 1.2em 0.68em;
+  }
+  #framing-help {
+    margin-bottom: 0.38em;
+  }
+  .shot-controls {
+    display: flex;
+  }
+  .shot-tools .ticket {
+    min-height: 32px;
+  }
+  #camera-heading .shot-title {
+    display: none;
+  }
+}
